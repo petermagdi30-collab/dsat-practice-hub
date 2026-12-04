@@ -63,10 +63,10 @@ svg{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px s
 <main id="app"></main>
 <div id="calc"><header><b style="font-size:13px">Desmos graphing calculator</b><div class="sp"></div><button class="btn" onclick="toggleCalc()">Close</button></header><iframe id="cframe" title="Desmos calculator"></iframe></div>
 <div id="modal"></div>
-<script src="questions.js"></script>
+<script src="qa.js"></script><script src="qb.js"></script>
 <script>
 (function(){
-var Q=window.SAT_Q,KEY='dsat_tests_v1',MIN=35*60,BRK=10*60;
+var Q=window.SAT_QA.concat(window.SAT_QB),KEY='dsat_tests_v1',MIN=35*60,BRK=10*60;
 var byId={};Q.forEach(function(q){byId[q.id]=q});
 var DOM={algebra:'Algebra',advanced:'Advanced Math',psda:'Problem-Solving & Data Analysis',geometry:'Geometry & Trigonometry'};
 var $=function(i){return document.getElementById(i)};
