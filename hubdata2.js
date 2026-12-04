@@ -1,4 +1,4 @@
-window.SAT_HUB_Q2=[,
+window.SAT_HUB_Q2=[
       {
         id: 'geo-n5', domain: 'geometry', level: 'medium', skill: 'Right Triangles & Trigonometry', type: 'spr',
         prompt: `In a right triangle, the sine of an acute angle measuring <span class="math">32°</span> equals the cosine of an acute angle measuring <span class="math">k°</span>. What is the value of <span class="math">k</span>?`,
