@@ -23,13 +23,13 @@ select{font:600 14px 'Inter',sans-serif;padding:9px;border-radius:10px;border:1p
 .ok{border-color:#86EFAC;background:#F0FDF4}.bad{border-color:#FCA5A5;background:#FEF2F2}.skip{border-color:#FDE68A;background:#FFFBEB}
 .res{font-size:11px;width:100%;color:#334155}
 .score{font-size:30px;font-weight:800}
-</style></head><body><div class="wrap">
-<header><a class="logo" href="./">SAT</a><div><b>Real past papers</b><div class="mut">Official College Board practice tests</div></div><div style="flex:1"></div><a class="btn" href="./">Home</a></header>
-<h1>Real past papers</h1>
-<p class="mut">These are the official College Board paper practice tests (Tests 4 to 11). The questions stay on College Board's site: open the PDF there, work the Math modules, then enter your answers here to be scored against the official answer key. Each Math module has 27 questions. This is a raw score, not an official scaled SAT score.</p>
+</style>
+<link rel="stylesheet" href="theme.css"></head><body><div class="wrap">
+<header class="reveal"><a class="logo" href="./">SAT</a><div><b>Real past papers</b><div class="mut">Official College Board practice tests</div></div><div style="flex:1"></div><a class="btn" href="./">Home</a></header>
+<h1 class="reveal" data-d="1">Real past papers</h1>
 <div class="card"><label class="mut" for="sel">Choose a test</label><select id="sel"></select>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a id="pdf" class="btn p" target="_blank" rel="noopener">Open test PDF</a><a id="ans" class="btn" target="_blank" rel="noopener">Official answers and explanations</a><a id="sg" class="btn" target="_blank" rel="noopener">Scoring guide</a></div>
-<p class="mut" style="margin:10px 0 0">Official page: <a href="https://satsuite.collegeboard.org/practice/practice-tests/paper" target="_blank" rel="noopener">satsuite.collegeboard.org/practice/practice-tests/paper</a></p></div>
+</div>
 <div id="sheet"></div>
 <div style="display:flex;gap:8px;margin-top:12px"><button class="btn p" id="go">Score my answers</button><button class="btn" id="clr">Clear sheet</button></div>
 <div id="out"></div>
@@ -69,7 +69,7 @@ document.getElementById('go').onclick=function(){var t=sel.value,A=ans(t),tot=0,
   var d=document.createElement('div');d.className='res';
   if(!v){el.classList.add('skip');d.textContent='blank, key '+k}else if(good){el.classList.add('ok');d.textContent='correct'}else{el.classList.add('bad');d.textContent='key '+k}
   el.appendChild(d);tot++;if(good){right++;per[m]++}}
- document.getElementById('out').innerHTML='<div class="card" style="margin-top:14px"><div class="mut">Practice Test '+t+', Math</div><div class="score">'+right+' / '+tot+'</div><div class="mut">Module 1: '+per[0]+' / 27 &nbsp;&bull;&nbsp; Module 2: '+per[1]+' / 27. Raw score against the official key, not a scaled SAT score. Green is right, red shows the key, yellow is blank. Use the official answers link above for explanations.</div></div>';
+ document.getElementById('out').innerHTML='<div class="card" style="margin-top:14px"><div class="mut">Practice Test '+t+', Math</div><div class="score">'+right+' / '+tot+'</div><div class="mut">Module 1: '+per[0]+' / 27 &nbsp;&bull;&nbsp; Module 2: '+per[1]+' / 27.</div></div>';
  document.getElementById('out').scrollIntoView({behavior:'smooth'})};
 build();
-</script></body></html>
+</script><script src="theme.js"></script></body></html>
