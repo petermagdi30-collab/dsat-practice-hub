@@ -10,3 +10,15 @@
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,23,42,.1)}
 .btn:active{transform:scale(.985)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+@keyframes dGrad{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.hub-hero{background-size:200% 200%;animation:dGrad 16s ease-in-out infinite}
+.hub-card{transition:transform .2s ease,box-shadow .2s ease}
+.hub-card:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.hub-hero{animation:none}.hub-card:hover{transform:none}}
+.satx-start{animation:dFadeUp .5s cubic-bezier(.22,.68,.32,1) both}
+.satx-start h1{letter-spacing:-.02em}
+.satx-start .satx-primary{transition:transform .16s ease,box-shadow .16s ease}
+.satx-start .satx-primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(29,78,216,.28)}
+.satx-start .satx-facts>div{transition:transform .18s ease,box-shadow .18s ease}
+.satx-start .satx-facts>div:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.08)}
+@media (prefers-reduced-motion:reduce){.satx-start{animation:none}.satx-start .satx-primary:hover,.satx-start .satx-facts>div:hover{transform:none}}
