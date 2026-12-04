@@ -161,12 +161,12 @@ const DEFAULT_QUESTIONS = (window.SAT_HUB_Q1||[]).concat(window.SAT_HUB_Q2||[]);
         }).join('');
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between">
+          <div class="hub-card bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-3 mb-2">
                 <div>
                   <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${c.bg} ${c.text} border ${c.border} mb-1.5">
-                    ${d.skills.length} Official Skills
+                    ${d.skills.length} skills
                   </span>
                   <h2 class="text-lg sm:text-xl font-bold text-slate-900">${d.name}</h2>
                 </div>
@@ -202,12 +202,10 @@ const DEFAULT_QUESTIONS = (window.SAT_HUB_Q1||[]).concat(window.SAT_HUB_Q2||[]);
       document.getElementById('app-main').innerHTML = `
         <div class="animate-reveal space-y-6">
           <!-- Overall Progress Banner -->
-          <section class="bg-gradient-to-r from-slate-900 via-blue-950 to-blue-900 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+          <section class="hub-hero bg-gradient-to-r from-slate-900 via-blue-950 to-blue-900 text-white rounded-2xl p-5 sm:p-6 shadow-md">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <div class="text-xs uppercase tracking-wider text-blue-200 font-semibold mb-1">Bluebook-Style Interactive Practice</div>
                 <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Welcome back, ${escapeHtml(state.studentName || 'Student')}</h1>
-                <p class="text-xs sm:text-sm text-blue-100/90 mt-1">Select a domain and difficulty level below to practice with instant feedback, step-by-step solutions, and Desmos tips.</p>
               </div>
               <div class="flex items-center gap-3 sm:gap-5 bg-white/10 backdrop-blur rounded-xl px-4 py-3 shrink-0">
                 <div class="text-center">
