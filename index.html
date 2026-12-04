@@ -1,88 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital SAT Math - Practice Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital SAT Math</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-  :root{--ink:#0F172A;--mut:#475569;--line:#E2E8F0;--blue:#1D4ED8;--bg:#F8FAFC}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;line-height:1.5}
-  a{color:inherit}
-  .wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
-  header.top{display:flex;align-items:center;gap:10px;margin-bottom:26px}
-  .logo{width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;letter-spacing:.02em}
-  .brand{font-weight:700;font-size:14px;line-height:1.2}
-  .brand span{display:block;font-weight:500;color:var(--mut);font-size:12px}
-  h1{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
-  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:8px}
-  .lead{color:var(--mut);font-size:15px;margin:0 0 24px;max-width:620px}
-  .grid{display:grid;gap:14px}
-  @media (min-width:720px){.grid{grid-template-columns:1fr 1fr}}
-  .card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:border-color .15s,box-shadow .15s,transform .15s}
-  .card:hover{border-color:#BFD3FE;box-shadow:0 6px 20px rgba(29,78,216,.09);transform:translateY(-1px)}
-  .card .num{font-size:11px;font-weight:700;letter-spacing:.12em;color:#94A3B8;text-transform:uppercase}
-  .card h2{font-size:18px;margin:6px 0 6px;letter-spacing:-.01em}
-  .card p{margin:0;color:var(--mut);font-size:14px}
-  .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-  .pill{font-size:11px;font-weight:600;color:#1E3A8A;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:999px;padding:3px 9px}
-  .go{margin-top:14px;font-size:13px;font-weight:700;color:var(--blue)}
-  footer{margin-top:28px;color:#64748B;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
-  footer p{margin:0 0 6px}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="logo">SAT</div>
-    <div class="brand">Digital SAT Math<span>Practice hub</span></div>
-  </header>
-
-  <div class="eyebrow">Digital SAT Math</div>
-  <h1>Practice, tests and real past papers in one place</h1>
-  <p class="lead">Built on the 44-question digital format: four content domains, two 35-minute modules, calculator and reference sheet allowed. Your answers save in this browser.</p>
-
-  <div class="grid">
-    <a class="card" href="hub.html">
-      <div class="num">01</div>
-      <h2>Topic practice</h2>
-      <p>Every question in the bank, filtered by domain and difficulty. Instant feedback with step-by-step solutions.</p>
-      <div class="meta"><span class="pill">363 questions</span><span class="pill">4 domains</span><span class="pill">Instant feedback</span></div>
-      <div class="go">Start practising &rarr;</div>
-    </a>
-
-    <a class="card" href="tests.html">
-      <div class="num">02</div>
-      <h2>Practice tests</h2>
-      <p>Four full-length timed tests that mirror the real section: two modules of 22 questions, 35 minutes each, harder or easier Module 2.</p>
-      <div class="meta"><span class="pill">4 tests</span><span class="pill">44 questions each</span><span class="pill">Timed</span></div>
-      <div class="go">Take a test &rarr;</div>
-    </a>
-
-    <a class="card" href="papers.html">
-      <div class="num">03</div>
-      <h2>Real past papers</h2>
-      <p>The official College Board paper practice tests, with an answer sheet that scores you against the official answer key.</p>
-      <div class="meta"><span class="pill">Official PDFs</span><span class="pill">Answer key scoring</span></div>
-      <div class="go">Open the papers &rarr;</div>
-    </a>
-
-    <a class="card" href="mock.html">
-      <div class="num">04</div>
-      <h2>Mock exam</h2>
-      <p>The exam-style mock: 44 questions in two timed modules with the built-in graphing calculator and a full score report.</p>
-      <div class="meta"><span class="pill">44 questions</span><span class="pill">Exam interface</span><span class="pill">Score report</span></div>
-      <div class="go">Sit the mock &rarr;</div>
-    </a>
-  </div>
-
-  <footer>
-    <p>Practice scores only. Nothing here is an official College Board score, and past-paper questions belong to College Board and stay on their site.</p>
-    <p>Progress is stored in this browser only, so use the same device to keep your place.</p>
-  </footer>
-</div>
-</body>
-</html>
+:root{--ink:#0F172A;--mut:#475569;--line:#E2E8F0;--blue:#1D4ED8}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:#F6F8FC;color:var(--ink);-webkit-text-size-adjust:100%;line-height:1.5}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0F172A 0%,#172554 55%,#1E3A8A 100%);color:#fff;padding:34px 20px 70px}
+.hero .in{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:34px}
+.logo{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.top b{font-size:15px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:0 0 12px;letter-spacing:-.03em;font-weight:800}
+.sub{color:#BFDBFE;font-size:16px;margin:0}
+.sym{position:absolute;right:-10px;top:10px;font-size:150px;font-weight:800;color:rgba(255,255,255,.06);letter-spacing:-.05em;user-select:none;line-height:1;white-space:nowrap}
+.wrap{max-width:900px;margin:-40px auto 0;padding:0 16px 56px;position:relative;z-index:2}
+.grid{display:grid;gap:14px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(15,23,42,.06),0 18px 40px rgba(29,78,216,.16);border-color:#BFD3FE}
+.ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:14px;transition:transform .25s ease}
+.card:hover .ic{transform:rotate(-6deg) scale(1.08)}
+.c1 .ic{background:#DBEAFE;color:#1D4ED8}.c2 .ic{background:#E0E7FF;color:#4338CA}.c3 .ic{background:#D1FAE5;color:#047857}.c4 .ic{background:#FEF3C7;color:#B45309}
+.card h2{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.pills{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:11px;font-weight:600;color:#1E3A8A;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:999px;padding:3px 9px}
+.go{margin-top:14px;font-size:13px;font-weight:700;color:var(--blue);display:inline-flex;gap:5px;align-items:center}
+.go i{font-style:normal;transition:transform .2s ease}.card:hover .go i{transform:translateX(4px)}
+</style></head><body>
+<div class="hero">
+<div class="d-blob" style="width:260px;height:260px;background:#3B82F6;left:-60px;top:-40px"></div>
+<div class="d-blob b2" style="width:300px;height:300px;background:#6366F1;right:-80px;bottom:-120px"></div>
+<div class="sym">&pi; &sum; &radic;x</div>
+<div class="in">
+<div class="top reveal"><div class="logo">SAT</div><b>Digital SAT Math</b></div>
+<h1 class="reveal" data-d="1">Practise.<br>Test. Improve.</h1>
+<p class="sub reveal" data-d="2">Choose where to start.</p>
+</div></div>
+<div class="wrap"><div class="grid">
+<a class="card c1 reveal" href="hub.html"><div class="ic">&sum;</div><h2>Topic practice</h2><p>Work by domain and difficulty with instant feedback.</p><div class="pills"><span class="pill">363 questions</span><span class="pill">4 domains</span></div><div class="go">Start <i>&rarr;</i></div></a>
+<a class="card c2 reveal" data-d="1" href="tests.html"><div class="ic">&#9201;</div><h2>Practice tests</h2><p>Two timed modules, mixed domains.</p><div class="pills"><span class="pill">4 tests</span><span class="pill">44 questions</span></div><div class="go">Take a test <i>&rarr;</i></div></a>
+<a class="card c3 reveal" data-d="2" href="papers.html"><div class="ic">&#10003;</div><h2>Real past papers</h2><p>College Board tests with an answer sheet that marks you.</p><div class="pills"><span class="pill">Tests 4 to 11</span></div><div class="go">Open <i>&rarr;</i></div></a>
+<a class="card c4 reveal" data-d="3" href="mock.html"><div class="ic">&pi;</div><h2>Mock exam</h2><p>Full exam interface with a built-in graphing calculator.</p><div class="pills"><span class="pill">44 questions</span><span class="pill">Score report</span></div><div class="go">Sit the mock <i>&rarr;</i></div></a>
+</div></div>
+<script src="theme.js"></script></body></html>
