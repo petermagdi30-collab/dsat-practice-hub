@@ -184,6 +184,190 @@ function qview(){
   scrollTo(0,0);
 }
 function place(){
+  var t=cur.t,m=cur.m,md=OFF['t'+t][m],q=md.q[cur.i];
+  var box=$('qimg'),wrap=$('qwrap'),img=$('qpic');
+  if(!box||!img)return;
+  var W=box.clientWidth;
+  var s=W/q.w;
+  if(cur.zoom)s=s*1.9;
+  wrap.style.width=(q.w*s)+'px';
+  wrap.style.height=(q.h*s)+'px';
+  img.style.width=md.w+'px';
+  img.style.height=md.h+'px';
+  img.style.transform='translate('+(-q.x*s)+'px,'+(-q.y*s)+'px) scale('+s+')';
+}
+window.addEventListener('resize',function(){if($('qimg'))place()});
+function results(){
+  var t=cur.t,m=cur.m,md=OFF['t'+t][m],a=ans(t,m),right=0,blank=0,h='';
+  for(var i=0;i<27;i++){var q=md.q[i],v=a[q.n];
+    if(v===undefined||v===''){blank++}else if(correct(q,v)){right++}}
+  h+='<div class="card"><div class="bar"><button class="btn" id="back">&#8592; Tests</button><span class="sp"></span><span class="pill">Test '+t+' &middot; '+(m==='m1'?'Module 1':'Module 2')+'</span></div>';
+  h+='<div class="score">'+right+' / 27</div><div class="mut">'+blank+' left blank</div>';
+  h+='<div class="row"><span>Try the module again</span><button class="btn" id="again">Restart</button></div></div>';
+  h+='<div class="card"><p class="lbl">Review</p>';
+  for(var j=0;j<27;j++){var qq=md.q[j],vv=a[qq.n];
+    var st=(vv===undefined||vv==='')?'<span class="mut">blank</span>':(correct(qq,vv)?'<span style="color:#15803D;font-weight:700">correct</span>':'<span style="color:#B91C1C;font-weight:700">'+vv+' &middot; key '+keyText(qq)+'</span>');
+    h+='<div class="row" data-q="'+j+'" style="cursor:pointer"><span><b>'+qq.n+'</b></span><span>'+st+'</span></div>'}
+  h+='</div>';
+  $('app').innerHTML=h;
+  $('back').onclick=home;
+  $('again').onclick=function(){S[t+'-'+m]={};save();cur.i=0;qview()};
+  $('app').onclick=function(e){var r=e.target.closest('[data-q]');if(!r)return;cur.i=+r.getAttribute('data-q');qview()};
+  scrollTo(0,0);
+}
+cur.t=null;cur.m='m1';home();
+</script>
+<script src="theme.js"></script></body></html>
+.qimg{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid var(--line);border-radius:12px}
+.qwrap{position:relative}
+.qimg img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:9px;border:1.5px solid #CBD5E1;background:#fff;border-radius:12px;padding:11px 12px;font:700 15px 'Inter',sans-serif;cursor:pointer;color:var(--ink)}
+.opt .k{width:26px;height:26px;border-radius:50%;border:1.5px solid #94A3B8;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.opt.sel{border-color:var(--blue);background:#EFF6FF}
+.opt.sel .k{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.right{border-color:#86EFAC;background:#F0FDF4}.opt.right .k{background:#15803D;border-color:#15803D;color:#fff}
+.opt.wrong{border-color:#FCA5A5;background:#FEF2F2}.opt.wrong .k{background:#B91C1C;border-color:#B91C1C;color:#fff}
+.spr{margin-top:12px;display:flex;gap:8px}
+.spr input{flex:1;min-width:0;border:1.5px solid #CBD5E1;border-radius:12px;padding:12px;font:700 16px 'Inter',sans-serif;color:var(--ink)}
+.fb{margin-top:12px;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:600;display:none}
+.fb.show{display:block}
+.fb.good{background:#F0FDF4;border:1px solid #BBF7D0;color:#15803D}
+.fb.bad{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav .btn{flex:1;text-align:center}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.dot{width:26px;height:26px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;font:700 11px 'Inter',sans-serif;color:#475569;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dot.ok{background:#DCFCE7;border-color:#86EFAC;color:#15803D}
+.dot.bad{background:#FEE2E2;border-color:#FCA5A5;color:#B91C1C}
+.dot.cur{outline:2px solid var(--blue);outline-offset:1px}
+.score{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #F1F5F9;font-size:13px}
+.foot{text-align:center;color:#94A3B8;font-size:11px;margin-top:18px}
+@media(max-width:380px){.opts{grid-template-columns:1fr}}
+</style></head><body>
+<div class="hero"><div class="in">
+<div class="top reveal"><a class="logo" href="./">SAT</a><b>Digital SAT Math</b><span style="flex:1"></span><a class="logo" href="./" style="background:rgba(255,255,255,.14);color:#fff">&#8592;</a></div>
+<h1 class="reveal" data-d="1">Official Practice</h1>
+<p class="sub reveal" data-d="2">College Board practice tests, Math modules</p>
+</div></div>
+<div class="wrap"><div id="app"></div>
+<p class="foot">Questions from the official College Board SAT practice tests.</p>
+</div>
+<script>
+var OFF = {"t4":{"m1":{"sprite":"official-4-m1.webp","w":796,"h":5185,"q":[{"n":1,"x":0,"y":0,"w":392,"h":501,"t":"mc","a":"B"},{"n":2,"x":404,"y":0,"w":392,"h":177,"t":"mc","a":"A"},{"n":3,"x":0,"y":513,"w":391,"h":230,"t":"mc","a":"B"},{"n":4,"x":403,"y":513,"w":391,"h":209,"t":"mc","a":"D"},{"n":5,"x":0,"y":755,"w":392,"h":335,"t":"mc","a":"A"},{"n":6,"x":404,"y":755,"w":392,"h":105,"t":"spr","a":["9"]},{"n":7,"x":0,"y":1102,"w":392,"h":146,"t":"spr","a":["10"]},{"n":8,"x":404,"y":1102,"w":391,"h":354,"t":"mc","a":"A"},{"n":9,"x":0,"y":1468,"w":391,"h":402,"t":"mc","a":"B"},{"n":10,"x":403,"y":1468,"w":392,"h":560,"t":"mc","a":"D"},{"n":11,"x":0,"y":2040,"w":392,"h":395,"t":"mc","a":"A"},{"n":12,"x":404,"y":2040,"w":391,"h":488,"t":"mc","a":"C"},{"n":13,"x":0,"y":2540,"w":391,"h":85,"t":"spr","a":["1"]},{"n":14,"x":403,"y":2540,"w":391,"h":246,"t":"spr","a":["80"]},{"n":15,"x":0,"y":2798,"w":392,"h":389,"t":"mc","a":"D"},{"n":16,"x":404,"y":2798,"w":392,"h":439,"t":"mc","a":"B"},{"n":17,"x":0,"y":3249,"w":391,"h":235,"t":"mc","a":"B"},{"n":18,"x":403,"y":3249,"w":391,"h":283,"t":"mc","a":"A"},{"n":19,"x":0,"y":3544,"w":392,"h":439,"t":"mc","a":"C"},{"n":20,"x":404,"y":3544,"w":392,"h":107,"t":"spr","a":["100"]},{"n":21,"x":0,"y":3995,"w":392,"h":133,"t":"spr","a":["361"]},{"n":22,"x":404,"y":3995,"w":391,"h":256,"t":"mc","a":"B"},{"n":23,"x":0,"y":4263,"w":392,"h":374,"t":"mc","a":"D"},{"n":24,"x":404,"y":4263,"w":392,"h":311,"t":"mc","a":"C"},{"n":25,"x":0,"y":4649,"w":392,"h":232,"t":"mc","a":"C"},{"n":26,"x":404,"y":4649,"w":391,"h":297,"t":"mc","a":"D"},{"n":27,"x":0,"y":4958,"w":391,"h":227,"t":"spr","a":["5"]}]},"m2":{"sprite":"official-4-m2.webp","w":796,"h":5595,"q":[{"n":1,"x":0,"y":0,"w":392,"h":485,"t":"mc","a":"B"},{"n":2,"x":404,"y":0,"w":392,"h":201,"t":"mc","a":"B"},{"n":3,"x":0,"y":497,"w":390,"h":205,"t":"mc","a":"C"},{"n":4,"x":402,"y":497,"w":390,"h":283,"t":"mc","a":"A"},{"n":5,"x":0,"y":792,"w":392,"h":360,"t":"mc","a":"A"},{"n":6,"x":404,"y":792,"w":392,"h":98,"t":"spr","a":["15","-5"]},{"n":7,"x":0,"y":1164,"w":392,"h":157,"t":"spr","a":["50"]},{"n":8,"x":404,"y":1164,"w":391,"h":437,"t":"mc","a":"B"},{"n":9,"x":0,"y":1613,"w":391,"h":201,"t":"mc","a":"D"},{"n":10,"x":403,"y":1613,"w":392,"h":390,"t":"mc","a":"A"},{"n":11,"x":0,"y":2015,"w":392,"h":253,"t":"mc","a":"A"},{"n":12,"x":404,"y":2015,"w":391,"h":309,"t":"mc","a":"B"},{"n":13,"x":0,"y":2336,"w":391,"h":268,"t":"spr","a":["3"]},{"n":14,"x":403,"y":2336,"w":391,"h":231,"t":"spr","a":["2"]},{"n":15,"x":0,"y":2616,"w":392,"h":292,"t":"mc","a":"A"},{"n":16,"x":404,"y":2616,"w":392,"h":515,"t":"mc","a":"C"},{"n":17,"x":0,"y":3143,"w":391,"h":326,"t":"mc","a":"B"},{"n":18,"x":403,"y":3143,"w":391,"h":345,"t":"mc","a":"D"},{"n":19,"x":0,"y":3500,"w":392,"h":483,"t":"mc","a":"A"},{"n":20,"x":404,"y":3500,"w":392,"h":118,"t":"spr","a":["15"]},{"n":21,"x":0,"y":3995,"w":390,"h":140,"t":"spr","a":["51"]},{"n":22,"x":402,"y":3995,"w":390,"h":554,"t":"mc","a":"A"},{"n":23,"x":0,"y":4561,"w":392,"h":282,"t":"mc","a":"C"},{"n":24,"x":404,"y":4561,"w":391,"h":543,"t":"mc","a":"C"},{"n":25,"x":0,"y":5116,"w":390,"h":294,"t":"mc","a":"D"},{"n":26,"x":402,"y":5116,"w":390,"h":402,"t":"mc","a":"B"},{"n":27,"x":0,"y":5530,"w":390,"h":65,"t":"spr","a":["600"]}]}},"t5":{"m1":{"sprite":"official-5-m1.webp","w":921,"h":5800,"q":[{"n":1,"x":0,"y":0,"w":390,"h":532,"t":"mc","a":"C"},{"n":2,"x":402,"y":0,"w":390,"h":273,"t":"mc","a":"B"},{"n":3,"x":0,"y":544,"w":390,"h":622,"t":"mc","a":"D"},{"n":4,"x":402,"y":544,"w":390,"h":266,"t":"mc","a":"B"},{"n":5,"x":0,"y":1178,"w":390,"h":365,"t":"mc","a":"B"},{"n":6,"x":402,"y":1178,"w":390,"h":410,"t":"spr","a":["4"]},{"n":7,"x":0,"y":1600,"w":391,"h":93,"t":"spr","a":["29"]},{"n":8,"x":403,"y":1600,"w":390,"h":534,"t":"mc","a":"C"},{"n":9,"x":0,"y":2146,"w":390,"h":287,"t":"mc","a":"B"},{"n":10,"x":402,"y":2146,"w":390,"h":312,"t":"mc","a":"B"},{"n":11,"x":0,"y":2470,"w":391,"h":181,"t":"mc","a":"C"},{"n":12,"x":403,"y":2470,"w":390,"h":278,"t":"mc","a":"D"},{"n":13,"x":0,"y":2760,"w":390,"h":147,"t":"spr","a":["6"]},{"n":14,"x":402,"y":2760,"w":390,"h":219,"t":"spr","a":["4.51"]},{"n":15,"x":0,"y":2991,"w":391,"h":219,"t":"mc","a":"C"},{"n":16,"x":403,"y":2991,"w":518,"h":1089,"t":"mc","a":"D"},{"n":17,"x":0,"y":4092,"w":390,"h":344,"t":"mc","a":"B"},{"n":18,"x":402,"y":4092,"w":390,"h":325,"t":"mc","a":"D"},{"n":19,"x":0,"y":4448,"w":390,"h":311,"t":"mc","a":"A"},{"n":20,"x":402,"y":4448,"w":390,"h":330,"t":"spr","a":["11"]},{"n":21,"x":0,"y":4790,"w":390,"h":135,"t":"spr","a":["336"]},{"n":22,"x":402,"y":4790,"w":390,"h":267,"t":"mc","a":"B"},{"n":23,"x":0,"y":5069,"w":390,"h":285,"t":"mc","a":"D"},{"n":24,"x":402,"y":5069,"w":393,"h":257,"t":"mc","a":"D"},{"n":25,"x":0,"y":5366,"w":390,"h":195,"t":"mc","a":"A"},{"n":26,"x":402,"y":5366,"w":390,"h":297,"t":"mc","a":"A"},{"n":27,"x":0,"y":5675,"w":390,"h":125,"t":"spr","a":["25"]}]},"m2":{"sprite":"official-5-m2.webp","w":793,"h":5685,"q":[{"n":1,"x":0,"y":0,"w":390,"h":174,"t":"mc","a":"B"},{"n":2,"x":402,"y":0,"w":390,"h":615,"t":"mc","a":"B"},{"n":3,"x":0,"y":627,"w":390,"h":207,"t":"mc","a":"B"},{"n":4,"x":402,"y":627,"w":390,"h":212,"t":"mc","a":"B"},{"n":5,"x":0,"y":851,"w":390,"h":401,"t":"mc","a":"D"},{"n":6,"x":402,"y":851,"w":390,"h":62,"t":"spr","a":["6"]},{"n":7,"x":0,"y":1264,"w":390,"h":97,"t":"spr","a":["-30","30"]},{"n":8,"x":402,"y":1264,"w":390,"h":236,"t":"mc","a":"D"},{"n":9,"x":0,"y":1512,"w":390,"h":616,"t":"mc","a":"B"},{"n":10,"x":402,"y":1512,"w":390,"h":440,"t":"mc","a":"A"},{"n":11,"x":0,"y":2140,"w":390,"h":590,"t":"mc","a":"C"},{"n":12,"x":402,"y":2140,"w":390,"h":312,"t":"mc","a":"D"},{"n":13,"x":0,"y":2742,"w":390,"h":128,"t":"spr","a":["44"]},{"n":14,"x":402,"y":2742,"w":390,"h":124,"t":"spr","a":["4,205"]},{"n":15,"x":0,"y":2882,"w":390,"h":506,"t":"mc","a":"A"},{"n":16,"x":402,"y":2882,"w":390,"h":200,"t":"mc","a":"A"},{"n":17,"x":0,"y":3400,"w":390,"h":233,"t":"mc","a":"B"},{"n":18,"x":402,"y":3400,"w":390,"h":179,"t":"mc","a":"B"},{"n":19,"x":0,"y":3645,"w":390,"h":642,"t":"mc","a":"D"},{"n":20,"x":402,"y":3645,"w":390,"h":149,"t":"spr","a":["20"]},{"n":21,"x":0,"y":4299,"w":390,"h":205,"t":"spr","a":["66"]},{"n":22,"x":402,"y":4299,"w":390,"h":252,"t":"mc","a":"D"},{"n":23,"x":0,"y":4563,"w":390,"h":376,"t":"mc","a":"D"},{"n":24,"x":402,"y":4563,"w":391,"h":198,"t":"mc","a":"D"},{"n":25,"x":0,"y":4951,"w":390,"h":293,"t":"mc","a":"A"},{"n":26,"x":402,"y":4951,"w":390,"h":345,"t":"mc","a":"C"},{"n":27,"x":0,"y":5308,"w":390,"h":377,"t":"spr","a":["4,176"]}]}},"t6":{"m1":{"sprite":"official-6-m1.webp","w":923,"h":6757,"q":[{"n":1,"x":0,"y":0,"w":392,"h":234,"t":"mc","a":"A"},{"n":2,"x":404,"y":0,"w":519,"h":1089,"t":"mc","a":"D"},{"n":3,"x":0,"y":1101,"w":392,"h":209,"t":"mc","a":"D"},{"n":4,"x":404,"y":1101,"w":392,"h":278,"t":"mc","a":"D"},{"n":5,"x":0,"y":1391,"w":390,"h":602,"t":"mc","a":"A"},{"n":6,"x":402,"y":1391,"w":391,"h":97,"t":"spr","a":["31"]},{"n":7,"x":0,"y":2005,"w":392,"h":137,"t":"spr","a":["11"]},{"n":8,"x":404,"y":2005,"w":392,"h":335,"t":"mc","a":"D"},{"n":9,"x":0,"y":2352,"w":390,"h":404,"t":"mc","a":"B"},{"n":10,"x":402,"y":2352,"w":390,"h":272,"t":"mc","a":"B"},{"n":11,"x":0,"y":2768,"w":392,"h":577,"t":"mc","a":"A"},{"n":12,"x":404,"y":2768,"w":392,"h":243,"t":"mc","a":"B"},{"n":13,"x":0,"y":3357,"w":390,"h":118,"t":"spr","a":["12"]},{"n":14,"x":402,"y":3357,"w":390,"h":369,"t":"spr","a":["15"]},{"n":15,"x":0,"y":3738,"w":392,"h":581,"t":"mc","a":"B"},{"n":16,"x":404,"y":3738,"w":392,"h":372,"t":"mc","a":"C"},{"n":17,"x":0,"y":4331,"w":390,"h":358,"t":"mc","a":"D"},{"n":18,"x":402,"y":4331,"w":390,"h":254,"t":"mc","a":"D"},{"n":19,"x":0,"y":4701,"w":392,"h":404,"t":"mc","a":"D"},{"n":20,"x":404,"y":4701,"w":392,"h":128,"t":"spr","a":["189"]},{"n":21,"x":0,"y":5117,"w":390,"h":396,"t":"spr","a":["-24"]},{"n":22,"x":402,"y":5117,"w":390,"h":232,"t":"mc","a":"D"},{"n":23,"x":0,"y":5525,"w":392,"h":570,"t":"mc","a":"A"},{"n":24,"x":404,"y":5525,"w":390,"h":595,"t":"mc","a":"C"},{"n":25,"x":0,"y":6132,"w":392,"h":435,"t":"mc","a":"D"},{"n":26,"x":404,"y":6132,"w":390,"h":463,"t":"mc","a":"A"},{"n":27,"x":0,"y":6607,"w":391,"h":150,"t":"spr","a":["54"]}]},"m2":{"sprite":"official-6-m2.webp","w":795,"h":5023,"q":[{"n":1,"x":0,"y":0,"w":390,"h":201,"t":"mc","a":"B"},{"n":2,"x":402,"y":0,"w":390,"h":403,"t":"mc","a":"A"},{"n":3,"x":0,"y":415,"w":390,"h":324,"t":"mc","a":"B"},{"n":4,"x":402,"y":415,"w":390,"h":632,"t":"mc","a":"A"},{"n":5,"x":0,"y":1059,"w":390,"h":515,"t":"mc","a":"B"},{"n":6,"x":402,"y":1059,"w":390,"h":141,"t":"spr","a":["6"]},{"n":7,"x":0,"y":1586,"w":390,"h":123,"t":"spr","a":["10"]},{"n":8,"x":402,"y":1586,"w":390,"h":211,"t":"mc","a":"B"},{"n":9,"x":0,"y":1809,"w":391,"h":240,"t":"mc","a":"A"},{"n":10,"x":403,"y":1809,"w":390,"h":231,"t":"mc","a":"A"},{"n":11,"x":0,"y":2061,"w":390,"h":311,"t":"mc","a":"D"},{"n":12,"x":402,"y":2061,"w":390,"h":206,"t":"mc","a":"C"},{"n":13,"x":0,"y":2384,"w":391,"h":161,"t":"spr","a":["774"]},{"n":14,"x":403,"y":2384,"w":392,"h":124,"t":"spr","a":["5"]},{"n":15,"x":0,"y":2557,"w":390,"h":203,"t":"mc","a":"B"},{"n":16,"x":402,"y":2557,"w":390,"h":232,"t":"mc","a":"A"},{"n":17,"x":0,"y":2801,"w":390,"h":229,"t":"mc","a":"D"},{"n":18,"x":402,"y":2801,"w":390,"h":378,"t":"mc","a":"B"},{"n":19,"x":0,"y":3191,"w":390,"h":395,"t":"mc","a":"A"},{"n":20,"x":402,"y":3191,"w":390,"h":73,"t":"spr","a":["24"]},{"n":21,"x":0,"y":3598,"w":390,"h":150,"t":"spr","a":["1,677"]},{"n":22,"x":402,"y":3598,"w":392,"h":257,"t":"mc","a":"B"},{"n":23,"x":0,"y":3867,"w":392,"h":387,"t":"mc","a":"A"},{"n":24,"x":404,"y":3867,"w":390,"h":275,"t":"mc","a":"D"},{"n":25,"x":0,"y":4266,"w":390,"h":280,"t":"mc","a":"A"},{"n":26,"x":402,"y":4266,"w":390,"h":584,"t":"mc","a":"A"},{"n":27,"x":0,"y":4862,"w":390,"h":161,"t":"spr","a":["-28"]}]}},"t7":{"m1":{"sprite":"official-7-m1.webp","w":796,"h":5477,"q":[{"n":1,"x":0,"y":0,"w":392,"h":597,"t":"mc","a":"B"},{"n":2,"x":404,"y":0,"w":392,"h":233,"t":"mc","a":"D"},{"n":3,"x":0,"y":609,"w":390,"h":308,"t":"mc","a":"B"},{"n":4,"x":402,"y":609,"w":390,"h":324,"t":"mc","a":"A"},{"n":5,"x":0,"y":945,"w":392,"h":521,"t":"mc","a":"D"},{"n":6,"x":404,"y":945,"w":392,"h":135,"t":"spr","a":["9"]},{"n":7,"x":0,"y":1478,"w":390,"h":89,"t":"spr","a":["14","-5","-4"]},{"n":8,"x":402,"y":1478,"w":391,"h":651,"t":"mc","a":"A"},{"n":9,"x":0,"y":2141,"w":392,"h":244,"t":"mc","a":"B"},{"n":10,"x":404,"y":2141,"w":392,"h":236,"t":"mc","a":"D"},{"n":11,"x":0,"y":2397,"w":390,"h":639,"t":"mc","a":"C"},{"n":12,"x":402,"y":2397,"w":392,"h":283,"t":"mc","a":"D"},{"n":13,"x":0,"y":3048,"w":392,"h":86,"t":"spr","a":["294"]},{"n":14,"x":404,"y":3048,"w":392,"h":146,"t":"spr","a":["3"]},{"n":15,"x":0,"y":3206,"w":390,"h":253,"t":"mc","a":"A"},{"n":16,"x":402,"y":3206,"w":391,"h":206,"t":"mc","a":"C"},{"n":17,"x":0,"y":3471,"w":391,"h":360,"t":"mc","a":"B"},{"n":18,"x":403,"y":3471,"w":392,"h":356,"t":"mc","a":"B"},{"n":19,"x":0,"y":3843,"w":392,"h":382,"t":"mc","a":"D"},{"n":20,"x":404,"y":3843,"w":390,"h":526,"t":"spr","a":["5"]},{"n":21,"x":0,"y":4381,"w":390,"h":143,"t":"spr","a":["87"]},{"n":22,"x":402,"y":4381,"w":392,"h":275,"t":"mc","a":"B"},{"n":23,"x":0,"y":4668,"w":392,"h":284,"t":"mc","a":"A"},{"n":24,"x":404,"y":4668,"w":390,"h":377,"t":"mc","a":"B"},{"n":25,"x":0,"y":5057,"w":391,"h":231,"t":"mc","a":"C"},{"n":26,"x":403,"y":5057,"w":392,"h":286,"t":"mc","a":"A"},{"n":27,"x":0,"y":5355,"w":390,"h":122,"t":"spr","a":["-13/2","-6.5"]}]},"m2":{"sprite":"official-7-m2.webp","w":796,"h":5162,"q":[{"n":1,"x":0,"y":0,"w":392,"h":233,"t":"mc","a":"A"},{"n":2,"x":404,"y":0,"w":392,"h":194,"t":"mc","a":"B"},{"n":3,"x":0,"y":245,"w":390,"h":519,"t":"mc","a":"C"},{"n":4,"x":402,"y":245,"w":390,"h":233,"t":"mc","a":"A"},{"n":5,"x":0,"y":776,"w":392,"h":345,"t":"mc","a":"B"},{"n":6,"x":404,"y":776,"w":392,"h":174,"t":"spr","a":["2,850"]},{"n":7,"x":0,"y":1133,"w":392,"h":146,"t":"spr","a":["11"]},{"n":8,"x":404,"y":1133,"w":390,"h":174,"t":"mc","a":"C"},{"n":9,"x":0,"y":1319,"w":391,"h":211,"t":"mc","a":"C"},{"n":10,"x":403,"y":1319,"w":391,"h":234,"t":"mc","a":"D"},{"n":11,"x":0,"y":1565,"w":392,"h":301,"t":"mc","a":"D"},{"n":12,"x":404,"y":1565,"w":390,"h":646,"t":"mc","a":"D"},{"n":13,"x":0,"y":2223,"w":391,"h":110,"t":"spr","a":["4.41"]},{"n":14,"x":403,"y":2223,"w":392,"h":141,"t":"spr","a":["153"]},{"n":15,"x":0,"y":2376,"w":392,"h":467,"t":"mc","a":"C"},{"n":16,"x":404,"y":2376,"w":390,"h":595,"t":"mc","a":"A"},{"n":17,"x":0,"y":2983,"w":392,"h":403,"t":"mc","a":"A"},{"n":18,"x":404,"y":2983,"w":392,"h":264,"t":"mc","a":"D"},{"n":19,"x":0,"y":3398,"w":390,"h":340,"t":"mc","a":"B"},{"n":20,"x":402,"y":3398,"w":391,"h":208,"t":"spr","a":["120"]},{"n":21,"x":0,"y":3750,"w":390,"h":258,"t":"spr","a":["1,660"]},{"n":22,"x":402,"y":3750,"w":392,"h":443,"t":"mc","a":"B"},{"n":23,"x":0,"y":4205,"w":392,"h":512,"t":"mc","a":"C"},{"n":24,"x":404,"y":4205,"w":390,"h":277,"t":"mc","a":"B"},{"n":25,"x":0,"y":4729,"w":390,"h":255,"t":"mc","a":"C"},{"n":26,"x":402,"y":4729,"w":392,"h":245,"t":"mc","a":"B"},{"n":27,"x":0,"y":4996,"w":390,"h":166,"t":"spr","a":["14"]}]}},"t8":{"m1":{"sprite":"official-8-m1.webp","w":796,"h":5319,"q":[{"n":1,"x":0,"y":0,"w":392,"h":291,"t":"mc","a":"C"},{"n":2,"x":404,"y":0,"w":392,"h":370,"t":"mc","a":"C"},{"n":3,"x":0,"y":382,"w":390,"h":485,"t":"mc","a":"D"},{"n":4,"x":402,"y":382,"w":391,"h":233,"t":"mc","a":"D"},{"n":5,"x":0,"y":879,"w":392,"h":337,"t":"mc","a":"A"},{"n":6,"x":404,"y":879,"w":392,"h":114,"t":"spr","a":[".2"]},{"n":7,"x":0,"y":1228,"w":392,"h":87,"t":"spr","a":["240"]},{"n":8,"x":404,"y":1228,"w":390,"h":235,"t":"mc","a":"A"},{"n":9,"x":0,"y":1475,"w":390,"h":247,"t":"mc","a":"B"},{"n":10,"x":402,"y":1475,"w":390,"h":335,"t":"mc","a":"B"},{"n":11,"x":0,"y":1822,"w":392,"h":524,"t":"mc","a":"B"},{"n":12,"x":404,"y":1822,"w":392,"h":300,"t":"mc","a":"D"},{"n":13,"x":0,"y":2358,"w":390,"h":142,"t":"spr","a":["25"]},{"n":14,"x":402,"y":2358,"w":390,"h":121,"t":"spr","a":["6"]},{"n":15,"x":0,"y":2512,"w":392,"h":562,"t":"mc","a":"C"},{"n":16,"x":404,"y":2512,"w":392,"h":392,"t":"mc","a":"D"},{"n":17,"x":0,"y":3086,"w":390,"h":404,"t":"mc","a":"A"},{"n":18,"x":402,"y":3086,"w":391,"h":217,"t":"mc","a":"D"},{"n":19,"x":0,"y":3502,"w":392,"h":278,"t":"mc","a":"C"},{"n":20,"x":404,"y":3502,"w":392,"h":136,"t":"spr","a":["7"]},{"n":21,"x":0,"y":3792,"w":390,"h":203,"t":"spr","a":["182"]},{"n":22,"x":402,"y":3792,"w":391,"h":267,"t":"mc","a":"D"},{"n":23,"x":0,"y":4071,"w":392,"h":733,"t":"mc","a":"B"},{"n":24,"x":404,"y":4071,"w":390,"h":314,"t":"mc","a":"C"},{"n":25,"x":0,"y":4816,"w":391,"h":345,"t":"mc","a":"C"},{"n":26,"x":403,"y":4816,"w":392,"h":321,"t":"mc","a":"B"},{"n":27,"x":0,"y":5173,"w":390,"h":146,"t":"spr","a":["284"]}]},"m2":{"sprite":"official-8-m2.webp","w":796,"h":5498,"q":[{"n":1,"x":0,"y":0,"w":392,"h":487,"t":"mc","a":"C"},{"n":2,"x":404,"y":0,"w":392,"h":467,"t":"mc","a":"C"},{"n":3,"x":0,"y":499,"w":390,"h":519,"t":"mc","a":"D"},{"n":4,"x":402,"y":499,"w":390,"h":245,"t":"mc","a":"C"},{"n":5,"x":0,"y":1030,"w":392,"h":517,"t":"mc","a":"D"},{"n":6,"x":404,"y":1030,"w":392,"h":92,"t":"spr","a":["9"]},{"n":7,"x":0,"y":1559,"w":392,"h":208,"t":"spr","a":["68"]},{"n":8,"x":404,"y":1559,"w":390,"h":410,"t":"mc","a":"B"},{"n":9,"x":0,"y":1981,"w":391,"h":304,"t":"mc","a":"D"},{"n":10,"x":403,"y":1981,"w":392,"h":389,"t":"mc","a":"D"},{"n":11,"x":0,"y":2382,"w":392,"h":273,"t":"mc","a":"C"},{"n":12,"x":404,"y":2382,"w":390,"h":592,"t":"mc","a":"B"},{"n":13,"x":0,"y":2986,"w":391,"h":99,"t":"spr","a":["986"]},{"n":14,"x":403,"y":2986,"w":392,"h":89,"t":"spr","a":["24"]},{"n":15,"x":0,"y":3097,"w":392,"h":253,"t":"mc","a":"D"},{"n":16,"x":404,"y":3097,"w":392,"h":208,"t":"mc","a":"D"},{"n":17,"x":0,"y":3362,"w":390,"h":329,"t":"mc","a":"A"},{"n":18,"x":402,"y":3362,"w":391,"h":281,"t":"mc","a":"B"},{"n":19,"x":0,"y":3703,"w":392,"h":489,"t":"mc","a":"A"},{"n":20,"x":404,"y":3703,"w":392,"h":157,"t":"spr","a":["46"]},{"n":21,"x":0,"y":4204,"w":390,"h":199,"t":"spr","a":["1.8"]},{"n":22,"x":402,"y":4204,"w":390,"h":272,"t":"mc","a":"A"},{"n":23,"x":0,"y":4488,"w":392,"h":276,"t":"mc","a":"B"},{"n":24,"x":404,"y":4488,"w":392,"h":326,"t":"mc","a":"C"},{"n":25,"x":0,"y":4826,"w":390,"h":421,"t":"mc","a":"B"},{"n":26,"x":402,"y":4826,"w":392,"h":323,"t":"mc","a":"D"},{"n":27,"x":0,"y":5259,"w":390,"h":239,"t":"spr","a":["168"]}]}},"t9":{"m1":{"sprite":"official-9-m1.webp","w":796,"h":5020,"q":[{"n":1,"x":0,"y":0,"w":392,"h":233,"t":"mc","a":"B"},{"n":2,"x":404,"y":0,"w":392,"h":229,"t":"mc","a":"C"},{"n":3,"x":0,"y":245,"w":392,"h":356,"t":"mc","a":"B"},{"n":4,"x":404,"y":245,"w":390,"h":207,"t":"mc","a":"A"},{"n":5,"x":0,"y":613,"w":390,"h":211,"t":"mc","a":"A"},{"n":6,"x":402,"y":613,"w":390,"h":167,"t":"spr","a":["9"]},{"n":7,"x":0,"y":836,"w":392,"h":167,"t":"spr","a":["224"]},{"n":8,"x":404,"y":836,"w":392,"h":333,"t":"mc","a":"A"},{"n":9,"x":0,"y":1181,"w":390,"h":252,"t":"mc","a":"C"},{"n":10,"x":402,"y":1181,"w":390,"h":349,"t":"mc","a":"B"},{"n":11,"x":0,"y":1542,"w":392,"h":376,"t":"mc","a":"A"},{"n":12,"x":404,"y":1542,"w":392,"h":579,"t":"mc","a":"B"},{"n":13,"x":0,"y":2133,"w":390,"h":148,"t":"spr","a":["40"]},{"n":14,"x":402,"y":2133,"w":391,"h":340,"t":"spr","a":["14"]},{"n":15,"x":0,"y":2485,"w":391,"h":324,"t":"mc","a":"C"},{"n":16,"x":403,"y":2485,"w":392,"h":253,"t":"mc","a":"D"},{"n":17,"x":0,"y":2821,"w":392,"h":701,"t":"mc","a":"B"},{"n":18,"x":404,"y":2821,"w":390,"h":354,"t":"mc","a":"D"},{"n":19,"x":0,"y":3534,"w":391,"h":257,"t":"mc","a":"D"},{"n":20,"x":403,"y":3534,"w":391,"h":65,"t":"spr","a":["52"]},{"n":21,"x":0,"y":3803,"w":392,"h":105,"t":"spr","a":["-3"]},{"n":22,"x":404,"y":3803,"w":392,"h":304,"t":"mc","a":"B"},{"n":23,"x":0,"y":4119,"w":392,"h":243,"t":"mc","a":"D"},{"n":24,"x":404,"y":4119,"w":390,"h":244,"t":"mc","a":"A"},{"n":25,"x":0,"y":4375,"w":391,"h":351,"t":"mc","a":"D"},{"n":26,"x":403,"y":4375,"w":392,"h":361,"t":"mc","a":"B"},{"n":27,"x":0,"y":4748,"w":390,"h":272,"t":"spr","a":["1,260"]}]},"m2":{"sprite":"official-9-m2.webp","w":796,"h":5452,"q":[{"n":1,"x":0,"y":0,"w":392,"h":224,"t":"mc","a":"B"},{"n":2,"x":404,"y":0,"w":392,"h":181,"t":"mc","a":"B"},{"n":3,"x":0,"y":236,"w":390,"h":535,"t":"mc","a":"D"},{"n":4,"x":402,"y":236,"w":390,"h":273,"t":"mc","a":"B"},{"n":5,"x":0,"y":783,"w":392,"h":389,"t":"mc","a":"D"},{"n":6,"x":404,"y":783,"w":392,"h":287,"t":"spr","a":["70"]},{"n":7,"x":0,"y":1184,"w":390,"h":177,"t":"spr","a":["1"]},{"n":8,"x":402,"y":1184,"w":390,"h":356,"t":"mc","a":"D"},{"n":9,"x":0,"y":1552,"w":392,"h":294,"t":"mc","a":"A"},{"n":10,"x":404,"y":1552,"w":392,"h":236,"t":"mc","a":"D"},{"n":11,"x":0,"y":1858,"w":390,"h":429,"t":"mc","a":"C"},{"n":12,"x":402,"y":1858,"w":390,"h":287,"t":"mc","a":"D"},{"n":13,"x":0,"y":2299,"w":392,"h":125,"t":"spr","a":["45"]},{"n":14,"x":404,"y":2299,"w":392,"h":99,"t":"spr","a":["2","-12"]},{"n":15,"x":0,"y":2436,"w":392,"h":431,"t":"mc","a":"B"},{"n":16,"x":404,"y":2436,"w":390,"h":216,"t":"mc","a":"C"},{"n":17,"x":0,"y":2879,"w":390,"h":737,"t":"mc","a":"B"},{"n":18,"x":402,"y":2879,"w":392,"h":529,"t":"mc","a":"B"},{"n":19,"x":0,"y":3628,"w":392,"h":247,"t":"mc","a":"C"},{"n":20,"x":404,"y":3628,"w":390,"h":246,"t":"spr","a":["410"]},{"n":21,"x":0,"y":3887,"w":391,"h":159,"t":"spr","a":["-19"]},{"n":22,"x":403,"y":3887,"w":392,"h":577,"t":"mc","a":"D"},{"n":23,"x":0,"y":4476,"w":392,"h":217,"t":"mc","a":"D"},{"n":24,"x":404,"y":4476,"w":390,"h":404,"t":"mc","a":"A"},{"n":25,"x":0,"y":4892,"w":391,"h":411,"t":"mc","a":"C"},{"n":26,"x":403,"y":4892,"w":392,"h":412,"t":"mc","a":"D"},{"n":27,"x":0,"y":5316,"w":390,"h":136,"t":"spr","a":["50"]}]}},"t10":{"m1":{"sprite":"official-10-m1.webp","w":923,"h":5359,"q":[{"n":1,"x":0,"y":0,"w":392,"h":507,"t":"mc","a":"C"},{"n":2,"x":404,"y":0,"w":390,"h":519,"t":"mc","a":"A"},{"n":3,"x":0,"y":531,"w":392,"h":268,"t":"mc","a":"D"},{"n":4,"x":404,"y":531,"w":519,"h":385,"t":"mc","a":"A"},{"n":5,"x":0,"y":928,"w":392,"h":264,"t":"mc","a":"D"},{"n":6,"x":404,"y":928,"w":392,"h":99,"t":"spr","a":["77"]},{"n":7,"x":0,"y":1204,"w":392,"h":156,"t":"spr","a":["25"]},{"n":8,"x":404,"y":1204,"w":390,"h":556,"t":"mc","a":"C"},{"n":9,"x":0,"y":1772,"w":391,"h":246,"t":"mc","a":"B"},{"n":10,"x":403,"y":1772,"w":392,"h":174,"t":"mc","a":"B"},{"n":11,"x":0,"y":2030,"w":392,"h":239,"t":"mc","a":"B"},{"n":12,"x":404,"y":2030,"w":392,"h":234,"t":"mc","a":"B"},{"n":13,"x":0,"y":2281,"w":390,"h":148,"t":"spr","a":["1"]},{"n":14,"x":402,"y":2281,"w":391,"h":155,"t":"spr","a":["76"]},{"n":15,"x":0,"y":2448,"w":390,"h":357,"t":"mc","a":"A"},{"n":16,"x":402,"y":2448,"w":392,"h":412,"t":"mc","a":"D"},{"n":17,"x":0,"y":2872,"w":392,"h":532,"t":"mc","a":"D"},{"n":18,"x":404,"y":2872,"w":390,"h":249,"t":"mc","a":"A"},{"n":19,"x":0,"y":3416,"w":390,"h":705,"t":"mc","a":"A"},{"n":20,"x":402,"y":3416,"w":392,"h":145,"t":"spr","a":["35"]},{"n":21,"x":0,"y":4133,"w":392,"h":171,"t":"spr","a":["113"]},{"n":22,"x":404,"y":4133,"w":392,"h":497,"t":"mc","a":"A"},{"n":23,"x":0,"y":4642,"w":390,"h":244,"t":"mc","a":"C"},{"n":24,"x":402,"y":4642,"w":390,"h":267,"t":"mc","a":"C"},{"n":25,"x":0,"y":4921,"w":390,"h":310,"t":"mc","a":"D"},{"n":26,"x":402,"y":4921,"w":392,"h":280,"t":"mc","a":"A"},{"n":27,"x":0,"y":5243,"w":390,"h":116,"t":"spr","a":["29"]}]},"m2":{"sprite":"official-10-m2.webp","w":796,"h":5631,"q":[{"n":1,"x":0,"y":0,"w":392,"h":193,"t":"mc","a":"D"},{"n":2,"x":404,"y":0,"w":392,"h":581,"t":"mc","a":"A"},{"n":3,"x":0,"y":593,"w":390,"h":913,"t":"mc","a":"D"},{"n":4,"x":402,"y":593,"w":392,"h":193,"t":"mc","a":"D"},{"n":5,"x":0,"y":1518,"w":392,"h":357,"t":"mc","a":"A"},{"n":6,"x":404,"y":1518,"w":392,"h":89,"t":"spr","a":["79"]},{"n":7,"x":0,"y":1887,"w":390,"h":89,"t":"spr","a":["2"]},{"n":8,"x":402,"y":1887,"w":391,"h":197,"t":"mc","a":"D"},{"n":9,"x":0,"y":2096,"w":390,"h":324,"t":"mc","a":"D"},{"n":10,"x":402,"y":2096,"w":392,"h":382,"t":"mc","a":"B"},{"n":11,"x":0,"y":2490,"w":392,"h":353,"t":"mc","a":"A"},{"n":12,"x":404,"y":2490,"w":390,"h":204,"t":"mc","a":"C"},{"n":13,"x":0,"y":2855,"w":391,"h":126,"t":"spr","a":["41"]},{"n":14,"x":403,"y":2855,"w":390,"h":115,"t":"spr","a":["11,875"]},{"n":15,"x":0,"y":2993,"w":392,"h":406,"t":"mc","a":"B"},{"n":16,"x":404,"y":2993,"w":390,"h":591,"t":"mc","a":"B"},{"n":17,"x":0,"y":3596,"w":392,"h":371,"t":"mc","a":"B"},{"n":18,"x":404,"y":3596,"w":392,"h":241,"t":"mc","a":"A"},{"n":19,"x":0,"y":3979,"w":390,"h":306,"t":"mc","a":"C"},{"n":20,"x":402,"y":3979,"w":390,"h":151,"t":"spr","a":["5"]},{"n":21,"x":0,"y":4297,"w":391,"h":111,"t":"spr","a":["14"]},{"n":22,"x":403,"y":4297,"w":392,"h":338,"t":"mc","a":"D"},{"n":23,"x":0,"y":4647,"w":392,"h":274,"t":"mc","a":"C"},{"n":24,"x":404,"y":4647,"w":390,"h":235,"t":"mc","a":"C"},{"n":25,"x":0,"y":4933,"w":390,"h":224,"t":"mc","a":"D"},{"n":26,"x":402,"y":4933,"w":392,"h":539,"t":"mc","a":"B"},{"n":27,"x":0,"y":5484,"w":390,"h":147,"t":"spr","a":["104"]}]}},"t11":{"m1":{"sprite":"official-11-m1.webp","w":929,"h":6433,"q":[{"n":1,"x":0,"y":0,"w":391,"h":353,"t":"mc","a":"D"},{"n":2,"x":403,"y":0,"w":391,"h":222,"t":"mc","a":"A"},{"n":3,"x":0,"y":365,"w":392,"h":225,"t":"mc","a":"C"},{"n":4,"x":404,"y":365,"w":392,"h":212,"t":"mc","a":"A"},{"n":5,"x":0,"y":602,"w":391,"h":594,"t":"mc","a":"B"},{"n":6,"x":403,"y":602,"w":391,"h":146,"t":"spr","a":["75"]},{"n":7,"x":0,"y":1208,"w":392,"h":145,"t":"spr","a":["30"]},{"n":8,"x":404,"y":1208,"w":392,"h":443,"t":"mc","a":"A"},{"n":9,"x":0,"y":1663,"w":391,"h":207,"t":"mc","a":"C"},{"n":10,"x":403,"y":1663,"w":391,"h":337,"t":"mc","a":"C"},{"n":11,"x":0,"y":2012,"w":392,"h":203,"t":"mc","a":"D"},{"n":12,"x":404,"y":2012,"w":392,"h":269,"t":"mc","a":"B"},{"n":13,"x":0,"y":2293,"w":392,"h":219,"t":"spr","a":["13"]},{"n":14,"x":404,"y":2293,"w":391,"h":125,"t":"spr","a":["15,000"]},{"n":15,"x":0,"y":2524,"w":391,"h":553,"t":"mc","a":"A"},{"n":16,"x":403,"y":2524,"w":392,"h":215,"t":"mc","a":"A"},{"n":17,"x":0,"y":3089,"w":392,"h":283,"t":"mc","a":"C"},{"n":18,"x":404,"y":3089,"w":525,"h":946,"t":"mc","a":"B"},{"n":19,"x":0,"y":4047,"w":391,"h":601,"t":"mc","a":"D"},{"n":20,"x":403,"y":4047,"w":391,"h":199,"t":"spr","a":["100"]},{"n":21,"x":0,"y":4660,"w":392,"h":185,"t":"spr","a":["29"]},{"n":22,"x":404,"y":4660,"w":392,"h":316,"t":"mc","a":"B"},{"n":23,"x":0,"y":4988,"w":391,"h":600,"t":"mc","a":"B"},{"n":24,"x":403,"y":4988,"w":392,"h":280,"t":"mc","a":"A"},{"n":25,"x":0,"y":5600,"w":392,"h":345,"t":"mc","a":"C"},{"n":26,"x":404,"y":5600,"w":393,"h":393,"t":"mc","a":"B"},{"n":27,"x":0,"y":6005,"w":391,"h":428,"t":"spr","a":["3,331"]}]},"m2":{"sprite":"official-11-m2.webp","w":797,"h":6113,"q":[{"n":1,"x":0,"y":0,"w":391,"h":171,"t":"mc","a":"C"},{"n":2,"x":403,"y":0,"w":391,"h":470,"t":"mc","a":"B"},{"n":3,"x":0,"y":482,"w":392,"h":211,"t":"mc","a":"D"},{"n":4,"x":404,"y":482,"w":392,"h":257,"t":"mc","a":"D"},{"n":5,"x":0,"y":751,"w":391,"h":200,"t":"mc","a":"A"},{"n":6,"x":403,"y":751,"w":391,"h":115,"t":"spr","a":["8.6"]},{"n":7,"x":0,"y":963,"w":391,"h":204,"t":"spr","a":["3,600"]},{"n":8,"x":403,"y":963,"w":392,"h":273,"t":"mc","a":"A"},{"n":9,"x":0,"y":1248,"w":392,"h":564,"t":"mc","a":"B"},{"n":10,"x":404,"y":1248,"w":391,"h":592,"t":"mc","a":"D"},{"n":11,"x":0,"y":1852,"w":392,"h":448,"t":"mc","a":"C"},{"n":12,"x":404,"y":1852,"w":392,"h":226,"t":"mc","a":"A"},{"n":13,"x":0,"y":2312,"w":391,"h":326,"t":"spr","a":["45"]},{"n":14,"x":403,"y":2312,"w":391,"h":96,"t":"spr","a":["13"]},{"n":15,"x":0,"y":2650,"w":392,"h":854,"t":"mc","a":"B"},{"n":16,"x":404,"y":2650,"w":391,"h":247,"t":"mc","a":"C"},{"n":17,"x":0,"y":3516,"w":391,"h":387,"t":"mc","a":"D"},{"n":18,"x":403,"y":3516,"w":392,"h":306,"t":"mc","a":"B"},{"n":19,"x":0,"y":3915,"w":391,"h":698,"t":"mc","a":"A"},{"n":20,"x":403,"y":3915,"w":392,"h":169,"t":"spr","a":["41"]},{"n":21,"x":0,"y":4625,"w":392,"h":100,"t":"spr","a":["302.4"]},{"n":22,"x":404,"y":4625,"w":392,"h":294,"t":"mc","a":"C"},{"n":23,"x":0,"y":4931,"w":391,"h":418,"t":"mc","a":"A"},{"n":24,"x":403,"y":4931,"w":391,"h":229,"t":"mc","a":"B"},{"n":25,"x":0,"y":5361,"w":392,"h":638,"t":"mc","a":"B"},{"n":26,"x":404,"y":5361,"w":393,"h":372,"t":"mc","a":"D"},{"n":27,"x":0,"y":6011,"w":391,"h":102,"t":"spr","a":["157.8"]}]}}};
+var KEY='dsat_official_v1';
+var S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+var TESTS=[4,5,6,7,8,9,10,11];
+var L='ABCD';
+var cur={t:null,m:null,i:0,checked:false,zoom:false};
+var IMG={};
+function imgKey(t,m){return t+'-'+m}
+function loadImg(t,m,cb){
+  var k=imgKey(t,m);
+  if(IMG[k]){cb(IMG[k]);return}
+  fetch('official-'+t+'-'+m+'.b64').then(function(r){return r.text()}).then(function(txt){
+    IMG[k]='data:image/webp;base64,'+txt.replace(/\s+/g,'');cb(IMG[k]);
+  }).catch(function(){cb(null)});
+}
+
+function ans(t,m){S[t+'-'+m]=S[t+'-'+m]||{};return S[t+'-'+m]}
+function correct(q,a){
+  if(a===undefined||a===null||a==='')return false;
+  if(q.t==='mc')return a===q.a;
+  var v=num(a);if(isNaN(v))return false;
+  for(var i=0;i<q.a.length;i++){var x=num(q.a[i]);if(!isNaN(x)&&Math.abs(v-x)<0.0051)return true}
+  return false;
+}
+function num(s){
+  s=String(s).trim().replace(/,/g,'').replace(/\s+/g,'');
+  if(/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)){var p=s.split('/').map(Number);return p[1]?p[0]/p[1]:NaN}
+  if(/^-?\d*\.?\d+$/.test(s))return Number(s);
+  return NaN;
+}
+function keyText(q){return q.t==='mc'?q.a:q.a.join(' or ')}
+
+function home(){
+  var h='<div class="card reveal"><p class="lbl">Choose a test</p><div class="chips" id="tchips">';
+  for(var i=0;i<TESTS.length;i++){var t=TESTS[i];
+    var a=ans(t,'m1'),n=Object.keys(a).length;
+    h+='<button class="chip'+(cur.t===t?' on':'')+'" data-t="'+t+'">Test '+t+'<small>'+n+' / 27 done</small></button>'}
+  h+='</div></div>';
+  h+='<div class="card reveal" data-d="1"><p class="lbl">Module</p><div class="chips" id="mchips">';
+  h+='<button class="chip'+(cur.m==='m1'?' on':'')+'" data-m="m1">Module 1</button>';
+  h+='<button class="chip'+(cur.m==='m2'?' on':'')+'" data-m="m2">Module 2</button>';
+  h+='</div></div>';
+  h+='<button class="btn p wide reveal" data-d="2" id="start">'+(cur.t?'Start Test '+cur.t+' &middot; '+(cur.m==='m1'?'Module 1':'Module 2'):'Pick a test')+'</button>';
+  $('app').innerHTML=h;
+  var tc=$('tchips').getElementsByTagName('button');
+  for(var j=0;j<tc.length;j++)tc[j].onclick=function(){cur.t=+this.getAttribute('data-t');home()};
+  var mc=$('mchips').getElementsByTagName('button');
+  for(var k=0;k<mc.length;k++)mc[k].onclick=function(){cur.m=this.getAttribute('data-m');home()};
+  $('start').onclick=function(){if(!cur.t)return;cur.i=firstUnanswered(cur.t,cur.m);cur.checked=false;qview()};
+  window.dsatReveal&&window.dsatReveal();
+}
+function firstUnanswered(t,m){
+  var a=ans(t,m);
+  for(var i=1;i<=27;i++){if(a[i]===undefined)return i-1}
+  return 0;
+}
+function qview(){
+  var t=cur.t,m=cur.m,md=OFF['t'+t][m],q=md.q[cur.i],a=ans(t,m);
+  if(!IMG[imgKey(t,m)]){
+    $('app').innerHTML='<div class="card"><div class="bar"><button class="btn" id="back">&#8592; Tests</button></div><p class="mut">Loading questions...</p></div>';
+    $('back').onclick=home;
+    loadImg(t,m,function(){qview()});
+    return;
+  }
+  var picked=a[q.n];
+  var h='<div class="card">';
+  h+='<div class="bar"><button class="btn" id="back">&#8592; Tests</button><span class="sp"></span><span class="pill">Test '+t+' &middot; '+(m==='m1'?'Module 1':'Module 2')+'</span></div>';
+  h+='<div class="qhead"><span class="qnum">Question '+q.n+'</span><span class="mut">of 27</span><span class="tap">Tap the image to zoom</span></div>';
+  h+='<div class="qimg" id="qimg"><div class="qwrap" id="qwrap"><img id="qpic" src="'+IMG[imgKey(t,m)]+'" alt="Question '+q.n+'"></div></div>';
+  if(q.t==='mc'){
+    h+='<div class="opts" id="opts">';
+    for(var i=0;i<4;i++)h+='<button class="opt'+(picked===L[i]?' sel':'')+'" data-v="'+L[i]+'"><span class="k">'+L[i]+'</span></button>';
+    h+='</div>';
+  }else{
+    h+='<div class="spr"><input id="sprin" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="'+(picked||'')+'"><button class="btn p" id="check">Check</button></div>';
+  }
+  h+='<div class="fb" id="fb"></div>';
+  h+='<div class="nav"><button class="btn" id="prev">&larr; Prev</button><button class="btn p" id="next">Next &rarr;</button></div>';
+  h+='<div class="dots" id="dots"></div>';
+  h+='</div>';
+  $('app').innerHTML=h;
+  place();
+  $('back').onclick=home;
+  $('prev').onclick=function(){if(cur.i>0){cur.i--;qview()}};
+  $('next').onclick=function(){if(cur.i<26){cur.i++;qview()}else{results()}};
+  $('qimg').onclick=function(e){if(e.target.tagName==='IMG'){cur.zoom=!cur.zoom;place()}};
+  var dots=$('dots');
+  for(var d=0;d<27;d++){
+    var qq=md.q[d],aa=a[qq.n],cls='dot';
+    if(aa!==undefined)cls+=correct(qq,aa)?' ok':' bad';
+    if(d===cur.i)cls+=' cur';
+    dots.innerHTML+='<button class="'+cls+'" data-d="'+d+'">'+(d+1)+'</button>';
+  }
+  dots.onclick=function(e){var b=e.target.closest('button');if(!b)return;cur.i=+b.getAttribute('data-d');qview()};
+  if(q.t==='mc'){
+    $('opts').onclick=function(e){var b=e.target.closest('.opt');if(!b)return;var v=b.getAttribute('data-v');ans(t,m)[q.n]=v;save();qview()};
+  }else{
+    $('sprin').onchange=function(){ans(t,m)[q.n]=this.value;save()};
+    $('sprin').oninput=function(){ans(t,m)[q.n]=this.value;save()};
+    $('check').onclick=function(){cur.checked=true;var v=$('sprin').value;ans(t,m)[q.n]=v;save();qview()};
+  }
+  var fb=$('fb'),v=a[q.n];
+  if(v!==undefined&&v!==''){
+    var ok=correct(q,v);
+    fb.className='fb show '+(ok?'good':'bad');
+    fb.textContent=ok?'Correct':'Not quite. Correct answer: '+keyText(q);
+  }
+  scrollTo(0,0);
+}
+function place(){
   var t=cur.t,m=cur.m,q=OFF['t'+t][m].q[cur.i];
   var box=$('qimg'),wrap=$('qwrap'),img=$('qpic');
   if(!box||!img)return;
