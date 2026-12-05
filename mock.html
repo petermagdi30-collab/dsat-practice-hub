@@ -21,3 +21,6 @@
 <script type="module" src="mock.js"></script>
 </body>
 </html>
+<script>
+(function(){document.addEventListener("click",function(e){var el=e.target;while(el&&el!==document.body){var tx=(el.textContent||"").trim();var r=el.getBoundingClientRect();if(tx==="SAT"&&r.top<160&&r.width>10&&r.width<200){if(el.tagName!=="A"){e.preventDefault();location.href="./";}return;}el=el.parentElement;}},true);})();
+</script>
