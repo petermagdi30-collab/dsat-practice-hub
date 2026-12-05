@@ -149,7 +149,7 @@ function qview(){
   var h='<div class="card">';
   h+='<div class="bar"><button class="btn" id="back">&#8592; Tests</button><span class="sp"></span><span class="pill">Test '+t+' &middot; '+(m==='m1'?'Module 1':'Module 2')+'</span></div>';
   h+='<div class="qhead"><span class="qnum">Question '+q.n+'</span><span class="mut">of 27</span><span class="tap">Tap the image to zoom</span></div>';
-  h+='<div class="tools"><button class="btn" id="refbtn">Reference sheet</button><a class="btn" id="calcbtn" href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Calculator</a></div>';
+  h+='<div class="tools"><button class="btn" id="refbtn">Reference sheet</button><a class="btn" id="calcbtn" href="https://www.desmos.com/testing/cb-sat-ap/graphing" target="_blank" rel="noopener">Calculator</a></div>';
   h+='<div class="refmodal" id="refmodal"><div class="in"><div class="refbar"><b>Reference</b><span class="sp"></span><button class="btn" id="refclose">Close</button></div><img src="'+REFIMG+'" alt="College Board reference sheet"></div></div>';
   h+='<div class="qimg" id="qimg"><div class="qwrap" id="qwrap"><img id="qpic" src="'+(q.img||IMG[imgKey(t,m)])+'" alt="Question '+q.n+'"></div></div>';
   if(q.t==='mc'){

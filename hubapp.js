@@ -991,79 +991,10 @@ const DEFAULT_QUESTIONS = (window.SAT_HUB_Q1||[]).concat(window.SAT_HUB_Q2||[]);
     }
 
     function openReferenceModal() {
-      openModal('Official Digital SAT Math Reference Sheet', `
-        <div class="space-y-5">
-          <!-- 2D Formulas -->
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">Area, Circumference &amp; Triangles</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="font-bold text-slate-900">Circle</div>
-                <div class="math mt-1">A = &pi;r<sup>2</sup> &nbsp;&bull;&nbsp; C = 2&pi;r</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="font-bold text-slate-900">Rectangle &amp; Triangle</div>
-                <div class="math mt-1">A = lw &nbsp;&bull;&nbsp; A = ${F(1, 2)}bh</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="font-bold text-slate-900">Pythagorean Theorem</div>
-                <div class="math mt-1">a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="font-bold text-slate-900">Right Triangle Trig (SOH-CAH-TOA)</div>
-                <div class="math mt-1">sin = Opp/Hyp &bull; cos = Adj/Hyp &bull; tan = Opp/Adj</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Special Right Triangles SVG -->
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">Special Right Triangles</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-3 rounded-xl bg-white border border-slate-200 text-center">
-                <div class="text-xs font-bold text-slate-700 mb-1">30&deg;–60&deg;–90&deg; Triangle</div>
-                <svg viewBox="0 0 200 120" class="w-44 mx-auto">
-                  <polygon points="35,100 165,100 35,25" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-                  <rect x="35" y="88" width="12" height="12" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
-                  <text x="15" y="68" font-size="12" font-weight="700">x</text>
-                  <text x="88" y="116" font-size="12" font-weight="700">x&radic;3</text>
-                  <text x="108" y="56" font-size="12" font-weight="700">2x</text>
-                  <text x="41" y="47" font-size="10" fill="#475569">60&deg;</text>
-                  <text x="128" y="94" font-size="10" fill="#475569">30&deg;</text>
-                </svg>
-              </div>
-              <div class="p-3 rounded-xl bg-white border border-slate-200 text-center">
-                <div class="text-xs font-bold text-slate-700 mb-1">45&deg;–45&deg;–90&deg; Triangle</div>
-                <svg viewBox="0 0 200 120" class="w-44 mx-auto">
-                  <polygon points="50,100 140,100 50,18" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/>
-                  <rect x="50" y="88" width="12" height="12" fill="none" stroke="#6D28D9" stroke-width="1.5"/>
-                  <text x="35" y="64" font-size="12" font-weight="700">s</text>
-                  <text x="90" y="116" font-size="12" font-weight="700">s</text>
-                  <text x="102" y="56" font-size="12" font-weight="700">s&radic;2</text>
-                  <text x="55" y="42" font-size="10" fill="#475569">45&deg;</text>
-                  <text x="110" y="94" font-size="10" fill="#475569">45&deg;</text>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3D Volume Formulas -->
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">3D Volume Formulas</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Prism:</strong> <span class="math">V = lwh</span></div>
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Cylinder:</strong> <span class="math">V = &pi;r<sup>2</sup>h</span></div>
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Sphere:</strong> <span class="math">V = ${F(4, 3)}&pi;r<sup>3</sup></span></div>
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Cone:</strong> <span class="math">V = ${F(1, 3)}&pi;r<sup>2</sup>h</span></div>
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Pyramid:</strong> <span class="math">V = ${F(1, 3)}lwh</span></div>
-            </div>
-          </div>
-
-          <div class="text-xs text-slate-600 bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-1">
-            <div>&bull; The number of degrees of arc in a circle is <strong>360</strong>.</div>
-            <div>&bull; The number of radians of arc in a circle is <strong>2&pi;</strong>.</div>
-            <div>&bull; The sum of the measures in degrees of the angles of a triangle is <strong>180</strong>.</div>
-          </div>
+      openModal('Math reference sheet', `
+        <div class="space-y-3">
+          ${window.hubRefHTML ? window.hubRefHTML() : ''}
+          <p class="text-xs text-slate-500">The same reference sheet you get in Bluebook on test day. Tap it to zoom.</p>
         </div>
       `);
     }
