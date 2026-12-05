@@ -45,3 +45,6 @@ h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:0 0 12px;letter-spacin
 <a class="card c4 reveal" data-d="3" href="mock.html"><div class="ic">&pi;</div><h2>Mock exam</h2><p>Full exam interface with a built-in graphing calculator.</p><div class="pills"><span class="pill">44 questions</span><span class="pill">Score report</span></div><div class="go">Sit the mock <i>&rarr;</i></div></a>
 </div></div>
 <script src="theme.js"></script></body></html>
+<script>
+(function(){document.addEventListener("click",function(e){var el=e.target;while(el&&el!==document.body){var tx=(el.textContent||"").trim();var r=el.getBoundingClientRect();if(tx==="SAT"&&r.top<160&&r.width>10&&r.width<200){if(el.tagName!=="A"){e.preventDefault();location.href="./";}return;}el=el.parentElement;}},true);})();
+</script>
