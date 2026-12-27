@@ -64,11 +64,11 @@ svg{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px s
 <main id="app"></main>
 <div id="calc"><header><b style="font-size:13px">Desmos graphing calculator</b><div class="sp"></div><button class="btn" onclick="toggleCalc()">Close</button></header><iframe id="cframe" title="Desmos calculator"></iframe></div>
 <div id="modal"></div>
-<script src="refsheet.js"></script><script src="katexify.js"></script><script src="qa.js"></script><script src="qb.js"></script>
+<script src="refsheet.js"></script><script src="katexify.js"></script><script src="qa.js"></script><script src="qb.js"></script><script src="qc.js"></script>
 <script>
 (function(){
-var Q=window.SAT_QA.concat(window.SAT_QB),KEY='dsat_tests_v1',MIN=35*60,BRK=10*60;
-var byId={};Q.forEach(function(q){byId[q.id]=q});
+var Q=window.SAT_QA.concat(window.SAT_QB),QC=window.SAT_QC||[],NT=QC.length?6:4,KEY='dsat_tests_v1',MIN=35*60,BRK=10*60;
+var byId={};Q.concat(QC).forEach(function(q){byId[q.id]=q});
 var DOM={algebra:'Algebra',advanced:'Advanced Math',psda:'Problem-Solving & Data Analysis',geometry:'Geometry & Trigonometry'};
 var $=function(i){return document.getElementById(i)};
 var S=load();
@@ -81,7 +81,8 @@ var M2={hard:{algebra:[0,3,5],advanced:[0,3,5],psda:[0,1,2],geometry:[0,1,2]},ea
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuf(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 var LV=['easy','medium','hard'];
-function pools(t){ // per domain, per level: 7 questions disjoint across the 4 tests
+function pools(t){ // tests 1-4: 7 questions per domain and level from the hub bank; tests 5-6: their own questions (qc.js)
+  if(t>=4){var o={};Object.keys(DOM).forEach(function(d){o[d]=LV.map(function(l){return QC.filter(function(q){return q.test===t&&q.domain===d&&q.level===l})})});return o}
   var r=rng(1000+t*7),p={};
   Object.keys(DOM).forEach(function(d){p[d]=LV.map(function(l){
     var all=Q.filter(function(q){return q.domain===d&&q.level===l}).sort(function(a,b){return a.id<b.id?-1:1});
@@ -110,7 +111,7 @@ function home(){
   clearInterval(tick);$('hdrR').innerHTML='<a class="btn" href="./">Topic practice</a>';hideCalc();
   var h='<div class="hero"><div class="eyebrow">Full-length practice</div><h1>Digital SAT Math Practice Tests</h1></div>';
   h+='<div class="grid2">';
-  for(var t=0;t<4;t++){var st=S.tests['t'+t];var res=st&&st.phase==='results',prog=st&&st.phase!=='results';
+  for(var t=0;t<NT;t++){var st=S.tests['t'+t];var res=st&&st.phase==='results',prog=st&&st.phase!=='results';
     h+='<div class="card"><span class="pill">44 questions</span><h2 style="margin:10px 0 4px;font-size:18px">Practice Test '+(t+1)+'</h2><div class="muted" style="margin-bottom:12px">'+(res?'Last score: '+st.raw+'/44':prog?'In progress':'Not started')+'</div>';
     if(prog)h+='<button class="btn pri" data-a="resume" data-t="'+t+'">Resume</button> <button class="btn" data-a="restart" data-t="'+t+'">Restart</button>';
     else if(res)h+='<button class="btn pri" data-a="results" data-t="'+t+'">View results</button> <button class="btn" data-a="restart" data-t="'+t+'">Retake</button>';

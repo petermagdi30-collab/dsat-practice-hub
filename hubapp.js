@@ -1,4 +1,4 @@
-const DEFAULT_QUESTIONS = (window.SAT_HUB_Q1||[]).concat(window.SAT_HUB_Q2||[]);
+const DEFAULT_QUESTIONS = (window.SAT_HUB_Q1||[]).concat(window.SAT_HUB_Q2||[], window.SAT_HUB_Q3||[]);
 
 
     /* =========================================================================
