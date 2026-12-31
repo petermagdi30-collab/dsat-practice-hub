@@ -21,12 +21,10 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Left: Brand -->
       <button onclick="navigateHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:bg-blue-800 transition">
-          SAT
-        </div>
+        <img src="avatar.jpg" alt="Mr. Peter Magdy" width="38" height="38" style="width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #facc15;display:block;flex:none">
         <div class="leading-tight">
-          <div class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">Digital SAT Math Practice Hub</div>
-          <div class="text-[11px] text-slate-500 hidden sm:block">4 Official Domains • 3 Difficulty Levels • Instant Feedback</div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">Mr. Peter Magdy</div>
+          <div class="text-[11px] text-blue-700 font-semibold">Digital SAT Math Practice Hub</div>
         </div>
       </button>
 
@@ -461,6 +459,7 @@
 <script src="katexify.js"></script>
 </script>
 <script src="notes.js"></script>
+<script src="floatcalc.js" data-mode="hub"></script>
 </body></html>
 <script>
 (function(){document.addEventListener("click",function(e){var el=e.target;while(el&&el!==document.body){var tx=(el.textContent||"").trim();var r=el.getBoundingClientRect();if(tx==="SAT"&&r.top<160&&r.width>10&&r.width<200){if(el.tagName!=="A"){e.preventDefault();location.href="./";}return;}el=el.parentElement;}},true);})();

@@ -1,6 +1,6 @@
 /* Lets the practice hub install as an app and open offline. Pages are fetched fresh when online and kept for offline use. */
-const V='sat-v7';
-const SHELL=['./','index.html','hub.html','tests.html','mock.html','papers.html','theme.css','theme.js','notes.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/favicon.png'];
+const V='sat-v8';
+const SHELL=['./','index.html','hub.html','tests.html','mock.html','papers.html','theme.css','theme.js','notes.js','floatcalc.js','avatar.jpg','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

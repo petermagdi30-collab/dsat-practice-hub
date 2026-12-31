@@ -1164,49 +1164,7 @@ const DEFAULT_QUESTIONS = (window.SAT_HUB_Q1||[]).concat(window.SAT_HUB_Q2||[], 
       }
     }
 
-    // Make Desmos Floating Panel Draggable (Mouse & Touch)
-    (function initDesmosDrag() {
-      const panel = document.getElementById('desmos-panel');
-      const header = document.getElementById('desmos-header');
-      let dragging = false, offsetX = 0, offsetY = 0;
-
-      function startDrag(clientX, clientY) {
-        dragging = true;
-        const rect = panel.getBoundingClientRect();
-        offsetX = clientX - rect.left;
-        offsetY = clientY - rect.top;
-        panel.style.right = 'auto';
-        panel.style.left = rect.left + 'px';
-        panel.style.top = rect.top + 'px';
-        document.getElementById('desmos-iframe').style.pointerEvents = 'none';
-      }
-
-      function moveDrag(clientX, clientY) {
-        if (!dragging) return;
-        const x = Math.max(0, Math.min(window.innerWidth - 120, clientX - offsetX));
-        const y = Math.max(0, Math.min(window.innerHeight - 60, clientY - offsetY));
-        panel.style.left = x + 'px';
-        panel.style.top = y + 'px';
-      }
-
-      function endDrag() {
-        if (!dragging) return;
-        dragging = false;
-        document.getElementById('desmos-iframe').style.pointerEvents = 'auto';
-      }
-
-      header.addEventListener('mousedown', e => { if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') startDrag(e.clientX, e.clientY); });
-      window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
-      window.addEventListener('mouseup', endDrag);
-
-      header.addEventListener('touchstart', e => {
-        if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
-          startDrag(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-      window.addEventListener('touchmove', e => { if (dragging) moveDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-      window.addEventListener('touchend', endDrag);
-    })();
+    // Dragging and resizing the Desmos panel is handled by floatcalc.js
 
     // Keyboard Shortcuts for Practice Workspace
     document.addEventListener('keydown', e => {
