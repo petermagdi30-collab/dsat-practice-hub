@@ -2,7 +2,7 @@
   "name": "Digital SAT Math Practice",
   "short_name": "SAT Math",
   "description": "Digital SAT Math practice: topic questions, practice tests and a timed mock exam.",
-  "id": "./",
+  "id": "/dsat-practice-hub/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
