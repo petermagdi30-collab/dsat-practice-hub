@@ -48,10 +48,27 @@
   #auth-chip .ac-dot.off{background:#f59e0b}
   #auth-chip a,#auth-chip button{border:0;background:#f1f5f9;color:#1e293b;border-radius:999px;padding:5px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
   #auth-chip a:hover,#auth-chip button:hover{background:#e2e8f0}
-  @media print{#auth-chip{display:none}}
+  #auth-chip .ac-av{width:26px;height:26px;border-radius:50%;background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px Inter,system-ui,sans-serif;flex:none;margin-left:-6px}
+  #auth-chip .ac-nm{font-size:13.5px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #auth-welcome{position:fixed;left:50%;top:84px;transform:translate(-50%,-16px);opacity:0;z-index:2147482001;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #facc15;border-radius:14px;padding:14px 22px;box-shadow:0 18px 40px -10px rgba(15,23,42,.35);font:600 15px Inter,system-ui,sans-serif;color:#0f172a;text-align:center;transition:opacity .35s ease,transform .35s ease;pointer-events:none;max-width:calc(100vw - 32px)}
+  #auth-welcome b{display:block;font-size:21px;margin-bottom:2px}
+  #auth-welcome span{color:#475569;font-weight:500;font-size:13.5px}
+  #auth-welcome.show{opacity:1;transform:translate(-50%,0)}
+  .auth-hello{display:block;margin-top:6px;font-weight:700}
+  @media print{#auth-chip,#auth-welcome{display:none}}
   `;
   const st = document.createElement('style'); st.textContent = css; (document.head || html).appendChild(st);
 
+  // Put the account name into the hub's own saved state, so its banner,
+  // "Student" button and Score Report use the student's real name.
+  function setHubName(name) {
+    if (!name) return;
+    try {
+      const k = 'sat_math_hub_state_v1', st = JSON.parse(localStorage.getItem(k) || '{}');
+      if (st.studentName !== name) { st.studentName = name; localStorage.setItem(k, JSON.stringify(st)) }
+    } catch (e) {}
+  }
+  if (localStorage.getItem('__sync_user') && localStorage.getItem('__sync_name')) setHubName(localStorage.getItem('__sync_name'));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ready = new Promise(r => { if (document.readyState !== 'loading') r(); else document.addEventListener('DOMContentLoaded', r) });
   function load(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('load ' + src)); document.head.appendChild(s) }) }
@@ -218,14 +235,35 @@
     await ready;
     if (IS_TEACHER_PAGE) return;
     chip = document.createElement('div'); chip.id = 'auth-chip';
-    chip.innerHTML = `<span class="ac-dot" title="Progress saved online"></span><span>${esc(me.name)}</span>${me.teacher ? '<a href="teacher.html">Teacher page</a>' : ''}<button type="button">Sign out</button>`;
+    const ini = String(me.name || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    chip.innerHTML = `<span class="ac-av">${esc(ini)}</span><span class="ac-nm" title="${esc(me.name)}">${esc(me.name)}</span><span class="ac-dot" title="Progress saved online"></span>${me.teacher ? '<a href="teacher.html">Teacher page</a>' : ''}<button type="button">Sign out</button>`;
     chip.querySelector('button').onclick = signOut;
     document.body.appendChild(chip);
+    if (!me.teacher) greet();
+  }
+  function greet() {
+    const first = String(me.name || '').trim().split(/\s+/)[0] || me.name;
+    setHubName(me.name);
+    const lbl = document.getElementById('student-name-label');
+    if (lbl) lbl.textContent = me.name;
+    document.querySelectorAll('h1').forEach(h => { if (/^Welcome back,/.test(h.textContent.trim())) h.textContent = `Welcome back, ${me.name}` });
+    // landing page line, e.g. "Choose where to start."
+    const sub = document.querySelector('.hero p.sub');
+    if (sub && !document.querySelector('.auth-hello')) { const h = document.createElement('span'); h.className = 'auth-hello'; h.textContent = `Welcome, ${first}!`; sub.prepend(h) }
+    // one welcome pop-up per sign-in
+    if (sessionStorage.getItem('__welcomed') === me.user) return;
+    sessionStorage.setItem('__welcomed', me.user);
+    const w = document.createElement('div'); w.id = 'auth-welcome';
+    w.innerHTML = `<b>Welcome, ${esc(first)}! 👋</b><span>Your progress is saved to your account.</span>`;
+    document.body.appendChild(w);
+    requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('show')));
+    setTimeout(() => { w.classList.remove('show'); setTimeout(() => w.remove(), 400) }, 3500);
   }
   async function signOut() {
     try { await push(true) } catch (e) {}
     const { auth } = await firebaseReady();
     if (me && !me.teacher) { for (const k of KEYS) localStorage.removeItem(k); localStorage.removeItem('__sync_user'); localStorage.removeItem('__sync_t') }
+    sessionStorage.removeItem('__welcomed');
     await auth.signOut(); location.reload();
   }
   window.SATAuth.signOut = signOut;
