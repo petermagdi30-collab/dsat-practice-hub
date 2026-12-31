@@ -666,11 +666,11 @@ window.SAT_HUB_Q2=[
       // SAT Practice Test #5, Math Module 2, Question 4
       {
         id: 'adv-o-e15', domain: 'advanced', level: 'easy', skill: 'Equivalent Expressions', type: 'mc',
-        prompt: `Which expression is equivalent to <span class="math">16x<sup>3y</sup><sup>2</sup> + 14xy</span>?`,
-        choices: ['<span class="math">2xy(8xy + 7)</span>', '<span class="math">2xy(8x<sup>2y</sup> + 7)</span>', '<span class="math">14xy(2x<sup>2y</sup> + 1)</span>', '<span class="math">14xy(8x<sup>2y</sup> + 1)</span>'],
+        prompt: `Which expression is equivalent to <span class="math">16x<sup>3</sup>y<sup>2</sup> + 14xy</span>?`,
+        choices: ['<span class="math">2xy(8xy + 7)</span>', '<span class="math">2xy(8x<sup>2</sup>y + 7)</span>', '<span class="math">14xy(2x<sup>2</sup>y + 1)</span>', '<span class="math">14xy(8x<sup>2</sup>y + 1)</span>'],
         answer: 1,
         hint: 'Factor out the greatest common factor, 2xy.',
-        solution: `<span class="math">16x<sup>3y</sup><sup>2</sup> + 14xy = 2xy(8x<sup>2y</sup> + 7)</span>.`,
+        solution: `<span class="math">16x<sup>3</sup>y<sup>2</sup> + 14xy = 2xy(8x<sup>2</sup>y + 7)</span>.`,
         desmos: 'Test x = 1, y = 1: the sum is 30, and only 2xy(8x^2y + 7) gives 30.'
       },
       // SAT Practice Test #5, Math Module 2, Question 7
@@ -833,11 +833,11 @@ window.SAT_HUB_Q2=[
       // SAT Practice Test #10, Math Module 1, Question 11
       {
         id: 'adv-o-m11', domain: 'advanced', level: 'medium', skill: 'Equivalent Expressions', type: 'mc',
-        prompt: `Which expression is equivalent to <span class="math">(m<sup>4q</sup><sup>4z</sup><sup>-1</sup>)(mq<sup>5z</sup><sup>3</sup>)</span>, where <span class="math">m</span>, <span class="math">q</span>, and <span class="math">z</span> are positive?`,
-        choices: ['<span class="math">m<sup>4q</sup><sup>20z</sup><sup>-3</sup></span>', '<span class="math">m<sup>5q</sup><sup>9z</sup><sup>2</sup></span>', '<span class="math">m<sup>6q</sup><sup>8z</sup><sup>-1</sup></span>', '<span class="math">m<sup>20q</sup><sup>12z</sup><sup>-2</sup></span>'],
+        prompt: `Which expression is equivalent to <span class="math">(m<sup>4</sup>q<sup>4</sup>z<sup>-1</sup>)(mq<sup>5</sup>z<sup>3</sup>)</span>, where <span class="math">m</span>, <span class="math">q</span>, and <span class="math">z</span> are positive?`,
+        choices: ['<span class="math">m<sup>4</sup>q<sup>20</sup>z<sup>-3</sup></span>', '<span class="math">m<sup>5</sup>q<sup>9</sup>z<sup>2</sup></span>', '<span class="math">m<sup>6</sup>q<sup>8</sup>z<sup>-1</sup></span>', '<span class="math">m<sup>20</sup>q<sup>12</sup>z<sup>-2</sup></span>'],
         answer: 1,
         hint: 'Add the exponents of each base when multiplying.',
-        solution: `<span class="math">m<sup>4+1</sup> q<sup>4+5</sup> z<sup>-1+3</sup> = m<sup>5q</sup><sup>9z</sup><sup>2</sup></span>.`,
+        solution: `<span class="math">m<sup>4+1</sup> q<sup>4+5</sup> z<sup>-1+3</sup> = m<sup>5</sup>q<sup>9</sup>z<sup>2</sup></span>.`,
         desmos: 'Let m = q = z = 2: the given product is 2^11, and only m^5q^9z^2 matches.'
       },
       // SAT Practice Test #10, Math Module 1, Question 14

@@ -6,12 +6,20 @@
     '\u00B0': '^{\\circ}', '\u2220': '\\angle ', '\u221A': '\\sqrt{}', '\u03B8': '\\theta ', '\u221E': '\\infty ', '\u25B3': '\\triangle ', '\u00B7': '\\cdot ', '\u2245': '\\cong ',
     '\u2225': '\\parallel ', '\u22A5': '\\perp ', '\u2192': '\\to ', '\u00B1': '\\pm ', '\u03B1': '\\alpha ', '\u03B2': '\\beta ', '\u03C3': '\\sigma ', '\u03BC': '\\mu ', '\u0394': '\\Delta ',
     '\u2113': '\\ell ', '\u00B2': '^{2}', '\u00B3': '^{3}', '\u2009': '\\,', '\u00A0': '~', '\u2022': '\\cdot ', '\u2013': '-', '\u2014': '-', '\u2032': "'", '\u2034': "'''", '\u00BD': '\\frac{1}{2}' };
+  var FN = { sin: 1, cos: 1, tan: 1, log: 1, ln: 1 };
+  var WORDS = {'add':1,'age':1,'ago':1,'all':1,'am':1,'an':1,'and':1,'any':1,'are':1,'as':1,'at':1,'be':1,'but':1,'by':1,'can':1,'cm':1,'day':1,'dm':1,'do':1,'for':1,'ft':1,'gal':1,'go':1,'has':1,'he':1,'her':1,'his':1,'how':1,'hr':1,'hrs':1,'if':1,'in':1,'is':1,'it':1,'its':1,'kg':1,'km':1,'lb':1,'lbs':1,'may':1,'mg':1,'mi':1,'min':1,'ml':1,'mm':1,'mph':1,'my':1,'new':1,'no':1,'not':1,'now':1,'of':1,'off':1,'oh':1,'old':1,'on':1,'one':1,'or':1,'our':1,'out':1,'own':1,'oz':1,'per':1,'pt':1,'qt':1,'sec':1,'see':1,'set':1,'she':1,'so':1,'the':1,'to':1,'too':1,'two':1,'up':1,'us':1,'use':1,'was':1,'way':1,'we':1,'who':1,'why':1,'yd':1,'yds':1,'yes':1,'yet':1};
   function esc(s) { return s.replace(/([#$%&_{}])/g, '\\$1'); }
   function text(t) {
     var out = '', parts = t.split(/([A-Za-z][A-Za-z]+(?:[ ,.'\u2019-]+[A-Za-z][A-Za-z]+)*)/);
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
-      if (i % 2 === 1) { out += '\\text{' + esc(p).replace(/\u2019/g, "'") + '}'; continue; }
+      if (i % 2 === 1) {
+        var lw = p.toLowerCase();
+        if (!/[ ,.'\u2019-]/.test(p) && p.length <= 3 && FN[lw]) { out += '\\' + lw + ' '; continue; }
+        if (!/[ ,.'\u2019-]/.test(p) && p.length <= 3 && ((p === lw && !WORDS[lw]) || p === p.toUpperCase())) { out += p; continue; }
+        var pre = /\s$/.test(parts[i - 1] || '') ? '\\ ' : '', post = /^\s/.test(parts[i + 1] || '') ? '\\ ' : '';
+        out += pre + '\\text{' + esc(p).replace(/\u2019/g, "'") + '}' + post; continue;
+      }
       for (var j = 0; j < p.length; j++) {
         var c = p[j];
         if (MAP[c] !== undefined) out += MAP[c];
