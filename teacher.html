@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher page - Digital SAT Math</title>
+<script src="auth.js"></script>
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--blue:#1D4ED8;--ok:#15803D;--bad:#B91C1C}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#F6F8FC;color:var(--ink);line-height:1.45}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hin{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.hin img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #facc15}
+.hin b{display:block;font-size:16px}.hin small{color:var(--blue);font-weight:600;font-size:12px}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 13px;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#F1F5F9}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:#1E40AF}
+.btn.red{color:var(--bad)}.btn.sm{padding:5px 9px;font-size:12.5px;border-radius:8px}
+main{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:24px;margin:4px 0 4px;letter-spacing:-.02em}.lead{color:var(--mut);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h2{font-size:16px;margin:0 0 12px}
+.add{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:720px){.add{grid-template-columns:1fr 1fr}.add .btn{grid-column:1/-1;justify-content:center}}
+label{font-size:12.5px;font-weight:600;color:#334155;display:block;margin-bottom:5px}
+input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid #CBD5E1;border-radius:10px;background:#F8FAFC}
+input:focus{outline:none;border-color:var(--blue);background:#fff}
+.msg{margin-top:10px;font-size:13.5px;min-height:18px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
+tr.st{cursor:pointer}tr.st:hover td{background:#F8FAFC}
+.pw{font-family:ui-monospace,Menlo,Consolas,monospace;background:#F1F5F9;padding:2px 7px;border-radius:6px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#EFF6FF;color:#1E3A8A}
+.pill.g{background:#DCFCE7;color:#15803D}.pill.a{background:#FEF3C7;color:#92400E}.pill.r{background:#FEE2E2;color:#B91C1C}.pill.n{background:#F1F5F9;color:#64748B}
+.bar{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--blue)}
+.det td{background:#F8FAFC;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h3{font-size:13px;margin:0 0 8px;color:#334155}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}
+.mut{color:var(--mut)}.empty{color:var(--mut);text-align:center;padding:26px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.scroll{overflow-x:auto}
+</style></head><body>
+<header><div class="hin"><img src="avatar.jpg" alt=""><div><b>Mr. Peter Magdy</b><small>Teacher page · Digital SAT Math</small></div><span class="sp"></span><a class="btn" href="hub.html">Open practice hub</a><button class="btn" id="out">Sign out</button></div></header>
+<main>
+  <h1>Your students</h1>
+  <p class="lead">Add students, give them their username and password, and see how each one is doing. Tap a student to see details.</p>
+  <div class="card">
+    <h2>Add a student</h2>
+    <form class="add" id="addf">
+      <div><label for="nm">Student's name</label><input id="nm" required placeholder="e.g. Panseah Ahmed" autocomplete="off"></div>
+      <div><label for="un">Username</label><input id="un" required placeholder="e.g. panseah" autocapitalize="none" spellcheck="false" autocomplete="off"></div>
+      <div><label for="pw">Password</label><input id="pw" required autocomplete="off" spellcheck="false"></div>
+      <button class="btn pri" type="submit">Add student</button>
+    </form>
+    <div class="msg" id="addmsg" role="status"></div>
+  </div>
+  <div class="card scroll">
+    <h2 id="cnt">Students</h2>
+    <table><thead><tr><th>Name</th><th>Username</th><th>Password</th><th>Last active</th><th>Practice hub</th><th>Tests &amp; papers</th><th></th></tr></thead><tbody id="list"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody></table>
+  </div>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOMAINS={alg:'Algebra',adv:'Advanced Math',psda:'Problem-Solving & Data',geo:'Geometry & Trig'};
+const WORDS=['maths','prime','angle','graph','ratio','slope','cube','delta','sigma','vector','matrix','radius','tangent','integer','factor','median'];
+const genPw=()=>WORDS[Math.floor(Math.random()*WORDS.length)]+(10+Math.floor(Math.random()*90))+['!','#','*','@'][Math.floor(Math.random()*4)];
+const slug=s=>s.trim().toLowerCase().split(/\s+/)[0].normalize('NFD').replace(/[^a-z0-9]/g,'').slice(0,16);
+let F=null,second=null,roster=[],secrets={},progress={},open=null;
+function sec(){if(second)return second;const a=firebase.initializeApp(SATAuth.CONFIG,'teacher-helper');second={app:a,auth:a.auth()};second.auth.setPersistence(firebase.auth.Auth.Persistence.NONE);return second}
+function ago(t){if(!t)return'never';const s=(Date.now()-t)/1000;if(s<90)return'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';const d=Math.round(s/86400);return d<30?d+' day'+(d>1?'s':'')+' ago':new Date(t).toLocaleDateString()}
+function pct(c,n){return n?Math.round(100*c/n):0}
+function hubCell(p){const h=p&&p.summary&&p.summary.hub;if(!h||!h.answered)return'<span class="pill n">Not started</span>';const a=pct(h.correct,h.answered);return`<div style="display:flex;align-items:center;gap:8px"><div class="bar" title="${a}% correct"><i style="width:${a}%;background:${a>=75?'#16a34a':a>=50?'#d97706':'#dc2626'}"></i></div><span>${h.correct}/${h.answered} · ${a}%</span></div>`}
+function testsCell(p){const s=p&&p.summary||{};let done=0,started=0;const T=s.tests||s.testsLite||{};for(const t of Object.values(T)){started++;if(t.phase==='results')done++}
+  const P=s.papers||{};const pm=Object.values(P).filter(x=>x.answered).length;const mk=s.mock&&s.mock.phase&&s.mock.phase!=='start';
+  const bits=[];if(started)bits.push(`${done} test${done===1?'':'s'} done`);if(pm)bits.push(`${pm} paper module${pm===1?'':'s'}`);if(mk)bits.push('mock '+(s.mock.m2Done?'finished':'started'));return bits.length?esc(bits.join(' · ')):'<span class="pill n">None yet</span>'}
+function details(r,p){const s=(p&&p.summary)||{};let h='<div class="grid">';
+  const hb=s.hub;h+='<div class="box"><h3>Practice hub by topic</h3>';
+  if(hb&&hb.answered){for(const[k,v]of Object.entries(hb.byDomain||{})){const a=pct(v[1],v[0]);h+=`<div class="row"><span>${esc(DOMAINS[k]||k)}</span><span><b>${v[1]}/${v[0]}</b> <span class="pill ${a>=75?'g':a>=50?'a':'r'}">${a}%</span></span></div>`}}else h+='<div class="mut">No questions answered yet.</div>';h+='</div>';
+  h+='<div class="box"><h3>Practice tests</h3>';const T=s.tests||{},TL=s.testsLite||{};const keys=[...new Set([...Object.keys(T),...Object.keys(TL)])].sort();
+  if(keys.length){for(const k of keys){const t=T[k]||TL[k];const n=+k.replace('t','')+1;let r2='<span class="pill a">in progress</span>';if(t.phase==='results'&&t.m1){const c=t.m1[0]+(t.m2?t.m2[0]:0),tot=t.m1[1]+(t.m2?t.m2[1]:0);r2=`<b>${c}/${tot}</b> <span class="pill ${pct(c,tot)>=75?'g':pct(c,tot)>=50?'a':'r'}">${pct(c,tot)}%</span>`}else if(t.phase==='results')r2='<span class="pill g">finished</span>';h+=`<div class="row"><span>Practice Test ${n}</span><span>${r2}</span></div>`}}else h+='<div class="mut">No tests started.</div>';h+='</div>';
+  h+='<div class="box"><h3>Official papers</h3>';const P=s.papers||{};const pk=Object.keys(P).filter(k=>P[k].answered).sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
+  if(pk.length){for(const k of pk){const x=P[k];const[t,m]=k.split('-');h+=`<div class="row"><span>Test ${esc(t)} · Module ${m==='m1'?1:2}</span><span>${x.right!=null?`<b>${x.right}/27</b>`:''} <span class="mut">${x.answered} answered</span></span></div>`}}else h+='<div class="mut">No official papers started.</div>';h+='</div>';
+  h+='<div class="box"><h3>Mock exam</h3>';const mk=s.mock;if(mk&&mk.phase&&mk.phase!=='start'){h+=`<div class="row"><span>Status</span><span>${mk.m2Done?'<span class="pill g">finished</span>':'<span class="pill a">'+esc(mk.phase)+'</span>'}</span></div><div class="row"><span>Questions answered</span><b>${mk.answered}/44</b></div>`}else h+='<div class="mut">Not started.</div>';h+='</div>';
+  return h+'</div>'}
+function render(){const L=$('list');$('cnt').textContent=roster.length?`Students (${roster.length})`:'Students';
+  if(!roster.length){L.innerHTML='<tr><td colspan="7" class="empty">No students yet. Add your first student above.</td></tr>';return}
+  roster.sort((a,b)=>a.name.localeCompare(b.name));let h='';
+  for(const r of roster){const p=progress[r.id];h+=`<tr class="st" data-u="${esc(r.id)}"><td><b>${esc(r.name)}</b></td><td>${esc(r.id)}</td><td><span class="pw">${esc(secrets[r.id]||'—')}</span></td><td>${esc(ago(p&&p.t))}</td><td>${hubCell(p)}</td><td>${testsCell(p)}</td><td><div class="acts"><button class="btn sm" data-a="copy" data-u="${esc(r.id)}">Copy login</button><button class="btn sm" data-a="reset" data-u="${esc(r.id)}">New password</button><button class="btn sm red" data-a="del" data-u="${esc(r.id)}">Remove</button></div></td></tr>`;
+    if(open===r.id)h+=`<tr class="det"><td colspan="7">${details(r,p)}</td></tr>`}
+  L.innerHTML=h}
+async function refresh(){const db=F.db;const[rs,ss,ps]=await Promise.all([db.collection('roster').get(),db.collection('secrets').get(),db.collection('progress').get()]);
+  roster=rs.docs.map(d=>({id:d.id,...d.data()}));secrets={};ss.docs.forEach(d=>secrets[d.id]=d.data().password);progress={};ps.docs.forEach(d=>progress[d.id]=d.data());render()}
+async function addStudent(name,user,pw){const s=sec();const cred=await s.auth.createUserWithEmailAndPassword(SATAuth.toEmail(user),pw);const uid=cred.user.uid;await s.auth.signOut();
+  await F.db.collection('roster').doc(user).set({name,uid,created:Date.now()});await F.db.collection('secrets').doc(user).set({password:pw})}
+async function resetPw(user){const old=secrets[user];if(!old)throw new Error('The old password is not on record.');const s=sec();const pw=genPw();const c=await s.auth.signInWithEmailAndPassword(SATAuth.toEmail(user),old);await c.user.updatePassword(pw);await s.auth.signOut();await F.db.collection('secrets').doc(user).set({password:pw});return pw}
+async function remove(user){const old=secrets[user];const s=sec();if(old){try{const c=await s.auth.signInWithEmailAndPassword(SATAuth.toEmail(user),old);await c.user.delete()}catch(e){}try{await s.auth.signOut()}catch(e){}}
+  await Promise.all([F.db.collection('roster').doc(user).delete(),F.db.collection('secrets').doc(user).delete(),F.db.collection('progress').doc(user).delete()])}
+function msg(t,ok){const m=$('addmsg');m.textContent=t;m.className='msg '+(ok?'ok':'bad')}
+const pend={};
+window.TeacherApp={start(f){F=f;$('pw').value=genPw();
+  $('out').onclick=()=>SATAuth.signOut();
+  $('nm').addEventListener('input',()=>{if(!$('un').dataset.touched)$('un').value=slug($('nm').value)});
+  $('un').addEventListener('input',()=>{$('un').dataset.touched='1'});
+  $('addf').onsubmit=async e=>{e.preventDefault();const name=$('nm').value.trim(),user=$('un').value.trim().toLowerCase(),pw=$('pw').value.trim();
+    if(!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(user)){msg('Usernames need 3 to 20 letters or numbers, with no spaces.');return}
+    if(pw.length<6){msg('Passwords need at least 6 characters.');return}
+    if(roster.some(r=>r.id===user)){msg('That username is already used. Pick another.');return}
+    const b=e.submitter||$('addf').querySelector('button');b.disabled=true;msg('Adding…',true);
+    try{await addStudent(name,user,pw);msg(`Added ${name}. Username: ${user} · Password: ${pw}`,true);$('nm').value='';$('un').value='';delete $('un').dataset.touched;$('pw').value=genPw();await refresh()}
+    catch(x){msg(x.code==='auth/email-already-in-use'?'That username already has an account. Pick another.':'Could not add the student. '+(x.message||''))}finally{b.disabled=false}};
+  $('list').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');
+    if(!b){const tr=e.target.closest('tr.st');if(tr){open=open===tr.dataset.u?null:tr.dataset.u;render()}return}
+    e.stopPropagation();const u=b.dataset.u,r=roster.find(x=>x.id===u);
+    if(b.dataset.a==='copy'){const t=`Digital SAT Math practice hub\n${location.origin}${location.pathname.replace('teacher.html','')}\nUsername: ${u}\nPassword: ${secrets[u]||''}`;try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy login',1600)}catch(x){prompt('Copy this:',t)}}
+    if(b.dataset.a==='reset'){if(pend[u]!=='reset'){pend[u]='reset';b.textContent='Tap to confirm';setTimeout(()=>{if(pend[u]==='reset'){delete pend[u];b.textContent='New password'}},4000);return}
+      delete pend[u];b.disabled=true;b.textContent='Changing…';try{const pw=await resetPw(u);await refresh()}catch(x){alertMsg('Could not change the password. '+(x.message||''));b.disabled=false;b.textContent='New password'}}
+    if(b.dataset.a==='del'){if(pend[u]!=='del'){pend[u]='del';b.textContent=`Remove ${r?r.name.split(' ')[0]:u}? Tap again`;setTimeout(()=>{if(pend[u]==='del'){delete pend[u];b.textContent='Remove'}},4000);return}
+      delete pend[u];b.disabled=true;b.textContent='Removing…';try{await remove(u);if(open===u)open=null;await refresh()}catch(x){alertMsg('Could not remove the student. '+(x.message||''));b.disabled=false;b.textContent='Remove'}}});
+  refresh().catch(x=>{$('list').innerHTML=`<tr><td colspan="7" class="empty">Could not load students: ${esc(x.message||x)}. If this is the first time, the database security rules may not be set yet.</td></tr>`});
+  setInterval(()=>refresh().catch(()=>{}),60000);
+}};
+function alertMsg(t){msg(t,false);window.scrollTo({top:0,behavior:'smooth'})}
+})();
+</script>
+</body></html>
