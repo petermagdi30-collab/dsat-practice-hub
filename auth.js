@@ -224,6 +224,13 @@
   function startSync() {
     lastSent = JSON.stringify(snapshot());
     clearInterval(pushTimer); pushTimer = setInterval(() => push(false), 15000);
+    // save about 1.5 s after any answer, not just every 15 s
+    let soon = null;
+    const orig = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      orig.call(this, k, v);
+      if (this === localStorage && KEYS.includes(k)) { clearTimeout(soon); soon = setTimeout(() => push(false), 1500) }
+    };
     addEventListener('pagehide', () => push(false));
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push(false) });
   }

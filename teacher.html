@@ -139,6 +139,9 @@ window.TeacherApp={start(f){F=f;$('pw').value=genPw();
       delete pend[u];b.disabled=true;b.textContent='Removing…';try{await remove(u);if(open===u)open=null;await refresh()}catch(x){alertMsg('Could not remove the student. '+(x.message||''));b.disabled=false;b.textContent='Remove'}}});
   refresh().catch(x=>{$('list').innerHTML=`<tr><td colspan="7" class="empty">Could not load students: ${esc(x.message||x)}. If this is the first time, the database security rules may not be set yet.</td></tr>`});
   setInterval(()=>refresh().catch(()=>{}),60000);
+  // live updates: progress appears the moment a student's answer is saved
+  F.db.collection('progress').onSnapshot(q=>{progress={};q.docs.forEach(d=>progress[d.id]=d.data());render()},()=>{});
+  setInterval(()=>{if(roster.length)render()},30000);
 }};
 function alertMsg(t){msg(t,false);window.scrollTo({top:0,behavior:'smooth'})}
 })();
