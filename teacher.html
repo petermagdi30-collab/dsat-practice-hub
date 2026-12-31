@@ -43,8 +43,17 @@ tr.st{cursor:pointer}tr.st:hover td{background:#F8FAFC}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .scroll{overflow-x:auto}
 </style></head><body>
-<header><div class="hin"><img src="avatar.jpg" alt=""><div><b>Mr. Peter Magdy</b><small>Teacher page · Digital SAT Math</small></div><span class="sp"></span><a class="btn" href="hub.html">Open practice hub</a><button class="btn" id="out">Sign out</button></div></header>
+<header><div class="hin"><img src="avatar.jpg" alt=""><div><b>Mr. Peter Magdy</b><small>Teacher page · Digital SAT Math</small></div><span class="sp"></span><a class="btn" href="hub.html">Open practice hub</a><button class="btn" id="chg">Change my password</button><button class="btn" id="out">Sign out</button></div></header>
 <main>
+  <div class="card" id="chgcard" hidden>
+    <h2>Change your teacher password</h2>
+    <form class="add" id="chgf" style="grid-template-columns:1fr 1fr auto">
+      <div><label for="np1">New password (at least 8 characters)</label><input id="np1" type="password" autocomplete="new-password" required minlength="8"></div>
+      <div><label for="np2">Type it again</label><input id="np2" type="password" autocomplete="new-password" required minlength="8"></div>
+      <button class="btn pri" type="submit">Save new password</button>
+    </form>
+    <div class="msg" id="chgmsg" role="status"></div>
+  </div>
   <h1>Your students</h1>
   <p class="lead">Add students, give them their username and password, and see how each one is doing. Tap a student to see details.</p>
   <div class="card">
@@ -105,6 +114,12 @@ function msg(t,ok){const m=$('addmsg');m.textContent=t;m.className='msg '+(ok?'o
 const pend={};
 window.TeacherApp={start(f){F=f;$('pw').value=genPw();
   $('out').onclick=()=>SATAuth.signOut();
+  $('chg').onclick=()=>{const c=$('chgcard');c.hidden=!c.hidden;if(!c.hidden)$('np1').focus()};
+  $('chgf').onsubmit=async e=>{e.preventDefault();const a=$('np1').value,b=$('np2').value,m=$('chgmsg');
+    if(a.length<8){m.className='msg bad';m.textContent='Use at least 8 characters.';return}
+    if(a!==b){m.className='msg bad';m.textContent='The two passwords are different. Type them again.';return}
+    try{await F.auth.currentUser.updatePassword(a);$('np1').value=$('np2').value='';m.className='msg ok';m.textContent='Saved. Use this new password next time you sign in.'}
+    catch(x){m.className='msg bad';m.textContent=x.code==='auth/requires-recent-login'?'For safety, sign out and sign in again, then change it. Or use "Forgot password? Email me a reset link" on the sign-in screen.':'Could not change it. '+(x.message||'')}};
   $('nm').addEventListener('input',()=>{if(!$('un').dataset.touched)$('un').value=slug($('nm').value)});
   $('un').addEventListener('input',()=>{$('un').dataset.touched='1'});
   $('addf').onsubmit=async e=>{e.preventDefault();const name=$('nm').value.trim(),user=$('un').value.trim().toLowerCase(),pw=$('pw').value.trim();

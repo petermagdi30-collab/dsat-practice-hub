@@ -91,13 +91,21 @@
       <div class="ag-pw"><input id="ag-p" name="password" type="password" autocomplete="current-password" required><button type="button" class="ag-show" aria-label="Show password">Show</button></div>
       <button class="ag-go" type="submit">Sign in</button>
       <div class="ag-err" role="alert">${esc(err || '')}</div>
-      ${teacherBits ? `<div class="ag-small">First time? <button type="button" class="ag-link" id="ag-create">Create your teacher account</button></div>` : `<div class="ag-small">Forgot your password? Ask Mr. Peter to reset it.</div>`}
+      ${teacherBits ? `<div class="ag-small"><button type="button" class="ag-link" id="ag-reset">Forgot password? Email me a reset link</button></div><div class="ag-small">First time? <button type="button" class="ag-link" id="ag-create">Create your teacher account</button></div>` : `<div class="ag-small">Forgot your password? Ask Mr. Peter to reset it.</div>`}
     </form>`).then(g => {
       const f = g.querySelector('#ag-form'), u = g.querySelector('#ag-u'), p = g.querySelector('#ag-p'), e = g.querySelector('.ag-err'), go = g.querySelector('.ag-go');
       (teacherBits ? p : u).focus();
       g.querySelector('.ag-show').onclick = ev => { const s = p.type === 'password'; p.type = s ? 'text' : 'password'; ev.target.textContent = s ? 'Hide' : 'Show' };
+      const rs = g.querySelector('#ag-reset');
+      if (rs) rs.onclick = async () => {
+        e.textContent = '';
+        try { const { auth } = await firebaseReady(); await auth.sendPasswordResetEmail(TEACHER); e.style.color = '#15803d'; e.textContent = 'Reset link sent to ' + TEACHER + '. Check your inbox (and spam).' }
+        catch (x) { e.style.color = ''; e.textContent = 'Could not send the email. ' + (x.message || '') }
+      };
+      p.setAttribute('autocomplete', teacherBits ? 'current-password' : 'current-password');
       const c = g.querySelector('#ag-create');
       if (c) c.onclick = async () => {
+        if (!c.dataset.armed) { c.dataset.armed = '1'; p.value = ''; p.setAttribute('autocomplete', 'new-password'); p.type = 'text'; p.focus(); e.style.color = '#334155'; e.textContent = 'Type the password you want in the Password box, then tap "Create your teacher account" again.'; return }
         e.textContent = '';
         if (p.value.length < 8) { e.textContent = 'Choose a password of at least 8 characters, then tap "Create your teacher account" again.'; p.focus(); return }
         go.disabled = true;
